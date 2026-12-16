@@ -1,68 +1,299 @@
 <!DOCTYPE html>
-<html lang="en">
-
+<html lang="es-CL">
 <head>
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-with,initial-scale=1.0">
-    <title>Portafolio Personal Mateo Avila</title>
-    <link href=" https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css">
-</head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mateo Ávila (MajajiCL) — Desarrollo Web, Agentes de IA y Automatización</title>
+  <meta name="description" content="Portafolio profesional de Mateo Ávila (MajajiCL): sitios web en producción con SEO + GEO/IA, e-commerce, WhatsApp CRM con agentes de IA, fábricas de contenido audiovisual y apps nativas.">
+  <meta property="og:title" content="Mateo Ávila — Portafolio de Desarrollo Web, IA y Automatización">
+  <meta property="og:description" content="25 proyectos reales en producción y demos interactivas: sitios web, e-commerce, agentes IA en WhatsApp, pipelines de video y apps Android/TV.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://majajicl.github.io/Portafolio/">
+  <meta name="theme-color" content="#070b14">
 
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
 <body>
 
-    <nav class="navbar">
-        <a href="#" class="logo">Mateo A.</a>
-        <ul>
-            <li class="active"><a href="#">Inicio</a></li>
-            <li><a href="#">Sobre mí</a></li>
-            <li><a href="#">Portafolio</a></li>
-            <li><a href="#">Servicios</a></li>
-            <li><a href="#">Contacto</a></li>
-        </ul>
-    </nav>
+  <!-- Navbar -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="#inicio" class="brand">
+        <span class="brand-mark">M</span>
+        <span>Mateo <em>Ávila</em></span>
+      </a>
 
-    <div class="bars-animation">
-        <div class="bar" style="--i:6;"></div>
-        <div class="bar" style="--i:5;"></div>
-        <div class="bar" style="--i:4;"></div>
-        <div class="bar" style="--i:3;"></div>
-        <div class="bar" style="--i:2;"></div>
-        <div class="bar" style="--i:1;"></div>
+      <ul class="nav-links">
+        <li><a href="#inicio">Inicio</a></li>
+        <li><a href="#proyectos">Proyectos</a></li>
+        <li><a href="#servicios">Servicios</a></li>
+        <li><a href="#sobre-mi">Sobre mí</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <a href="https://github.com/MajajiCL" target="_blank" rel="noopener noreferrer" class="icon-btn" aria-label="GitHub MajajiCL">
+          <i class="bx bxl-github"></i>
+        </a>
+        <a href="#contacto" class="btn btn-primary btn-sm">Hablemos</a>
+        <button type="button" class="menu-toggle" id="menu-toggle" aria-label="Abrir menú" aria-expanded="false">
+          <i class="bx bx-menu"></i>
+        </button>
+      </div>
     </div>
+  </header>
 
-    <section class="home">
-        <div class ="home-info">
-            <h1>Mateo Avila</h1>
-            <h2> 
-                <span style="--i:4;" data-text="Frontend Developer">Frontend Developer</span>
-                <span style="--i:3;" data-text="Community Manager">Community Manager</span>
-                <span style="--i:2;" data-text="Video Designer">Video Designer</span>
-                <span style="--i:1;" data-text="Image Designer">Image Designer</span>
-            </h2>
-            <p>¡Hola! Soy Mateo Avila, un profesional versátil con experiencia en Desarrollo Frontend, Gestión de Comunidades, Diseño de Video y Diseño de Imágenes. Creo sitios web responsivos y visualmente atractivos utilizando frameworks modernos, fomento comunidades en línea dinámicas, y produzco contenido de video cautivador. Mi creatividad destaca en mis diseños de imágenes, donde combino precisión y atractivo estético. ¡Colaboremos para dar vida a ideas innovadoras!.</p>
-            <div class="btn-sci">
-                <a href="#" class="btn">Descarga CV</a>
-                <div class="sci">
-                    <a href="#"><i class='bx bxl-github'></i></a>
-                    <a href="#"><i class='bx bxl-linkedin'></i></a>
-                    <a href="#"><i class='bx bxl-twitter'></i></a>
-                    <a href="#"><i class='bx bxl-youtube'></i></a>
-                </div>
+  <main>
+    <!-- Hero -->
+    <section class="hero" id="inicio">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">
+            <span class="pulse-dot"></span>
+            <span>Chile &amp; LATAM · Web, IA &amp; Automatización</span>
+          </div>
+
+          <h1>
+            Construyo <span class="text-gradient">sitios web, sistemas de IA y apps</span> listos para operar.
+          </h1>
+
+          <p class="hero-lead">
+            Soy <strong>Mateo Ávila (MajajiCL)</strong>, emprendedor tecnológico chileno. Diseño, dirijo y despliego sitios web optimizados para SEO/GEO, tiendas online, CRM de WhatsApp con agentes autónomos, fábricas de video y aplicaciones nativas usando flujos modernos de ingeniería asistida por IA.
+          </p>
+
+          <div class="hero-cta">
+            <a href="#proyectos" class="btn btn-primary">
+              <i class="bx bx-grid-alt"></i> Explorar proyectos
+            </a>
+            <a href="https://wa.me/56990581549?text=Hola%20Mateo,%20vi%20tu%20portafolio%20y%20quiero%20conversar%20sobre%20un%20proyecto." target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+              <i class="bx bxl-whatsapp"></i> Escribir por WhatsApp
+            </a>
+          </div>
+
+          <div class="hero-stats">
+            <div>
+              <div class="stat-value" id="stat-total">25</div>
+              <div class="stat-label">Proyectos documentados</div>
             </div>
+            <div>
+              <div class="stat-value" id="stat-live">11</div>
+              <div class="stat-label">Sistemas y webs en producción</div>
+            </div>
+            <div>
+              <div class="stat-value" id="stat-areas">4</div>
+              <div class="stat-label">Verticales: Web, E-Commerce, IA y Apps</div>
+            </div>
+          </div>
         </div>
 
-        <div class="home-img">
-            <div class="img-box">
-                <div class="img-item">
-                    <img src="home.png" alt="">
-
-                </div>
+        <aside class="portrait-card">
+          <div class="portrait-img-wrap">
+            <img src="home.png" alt="Retrato de Mateo Ávila" width="480" height="580">
+          </div>
+          <div class="portrait-footer">
+            <div>
+              <div class="portrait-name">Mateo Ávila</div>
+              <div class="portrait-role">@MajajiCL · Builder &amp; Director Técnico IA</div>
             </div>
-        </div>
+            <div class="social-row">
+              <a href="https://github.com/MajajiCL" target="_blank" rel="noopener noreferrer" class="icon-btn" aria-label="GitHub">
+                <i class="bx bxl-github"></i>
+              </a>
+              <a href="mailto:mandresan@gmail.com" class="icon-btn" aria-label="Email">
+                <i class="bx bx-envelope"></i>
+              </a>
+              <a href="https://wa.me/56990581549" target="_blank" rel="noopener noreferrer" class="icon-btn" aria-label="WhatsApp">
+                <i class="bx bxl-whatsapp"></i>
+              </a>
+            </div>
+          </div>
+        </aside>
+      </div>
     </section>
 
-</body>
+    <!-- Projects -->
+    <section class="section" id="proyectos">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">Portafolio verificado</div>
+            <h2 class="section-title">Webs, plataformas, agentes IA y apps</h2>
+            <p class="section-desc">
+              Cada miniatura corresponde a un proyecto real desplegado en dominio propio, GitHub Pages o VPS. Haz clic en cualquier tarjeta para ver su arquitectura, stack y enlaces.
+            </p>
+          </div>
+        </div>
 
+        <div class="projects-toolbar">
+          <div class="filter-pills" id="filter-pills" role="tablist" aria-label="Filtrar proyectos por categoría"></div>
+          <div class="search-box">
+            <i class="bx bx-search"></i>
+            <input type="search" id="project-search" placeholder="Buscar por nombre, rubro o tecnología…" aria-label="Buscar proyectos">
+          </div>
+        </div>
+
+        <div class="projects-grid" id="projects-grid"></div>
+      </div>
+    </section>
+
+    <!-- Services -->
+    <section class="section" id="servicios">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">Qué hago</div>
+            <h2 class="section-title">Soluciones completas de punta a punta</h2>
+            <p class="section-desc">
+              Desde el diseño y posicionamiento orgánico hasta la automatización comercial y el despliegue en servidor.
+            </p>
+          </div>
+        </div>
+
+        <div class="services-grid">
+          <div class="service-card">
+            <div class="service-icon"><i class="bx bx-globe"></i></div>
+            <h3>Sitios Web &amp; SEO/GEO</h3>
+            <p>
+              Sitios rápidos en Next.js, Vite y HTML/Tailwind optimizados para Google y motores de IA (Schema JSON-LD, llms.txt, sitemaps e IndexNow).
+            </p>
+          </div>
+          <div class="service-card">
+            <div class="service-icon"><i class="bx bx-store-alt"></i></div>
+            <h3>E-Commerce &amp; Catálogos</h3>
+            <p>
+              Tiendas online a medida, gestión de catálogos, cartas digitales HD, flujos de pedidos y arquitectura preparada para escalar.
+            </p>
+          </div>
+          <div class="service-card">
+            <div class="service-icon"><i class="bx bx-bot"></i></div>
+            <h3>Agentes IA &amp; WhatsApp CRM</h3>
+            <p>
+              Automatización de ventas y soporte sobre Meta WhatsApp Business API (WABA), calificación de leads y paneles multi-tenant en producción.
+            </p>
+          </div>
+          <div class="service-card">
+            <div class="service-icon"><i class="bx bx-movie-play"></i></div>
+            <h3>Video Automatizado &amp; Apps</h3>
+            <p>
+              Fábricas de reels y contenido multimarca (Remotion, HyperFrames, FFmpeg) junto a apps nativas para Android, Android TV y herramientas web.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section class="section" id="sobre-mi">
+      <div class="container">
+        <div class="about-box">
+          <div>
+            <div class="section-kicker">Sobre mí</div>
+            <h2 class="section-title" style="margin-bottom: 16px;">Ingeniería práctica enfocada en publicar</h2>
+            <p>
+              Trabajo desde Chile construyendo productos digitales reales para pymes, clínicas, empresas de ingeniería, comercios y comunidades. Combino diseño visual limpio con automatización real: sitios que posicionan, agentes que atienden clientes por WhatsApp y pipelines que producen contenido sin fricción.
+            </p>
+            <p>
+              Mi flujo de trabajo integra herramientas modernas de desarrollo asistido por IA (<strong>Claude Code</strong> y <strong>Google Antigravity</strong>) para iterar rápido sin sacrificar verificación visual, transparencia ni control sobre la infraestructura.
+            </p>
+          </div>
+          <div>
+            <div class="section-kicker" style="margin-bottom: 14px;">Stack y herramientas</div>
+            <div class="tech-cloud">
+              <span class="tech-badge">Next.js 15</span>
+              <span class="tech-badge">React 19</span>
+              <span class="tech-badge">Vite MPA</span>
+              <span class="tech-badge">Tailwind CSS</span>
+              <span class="tech-badge">TypeScript</span>
+              <span class="tech-badge">Node.js</span>
+              <span class="tech-badge">Python</span>
+              <span class="tech-badge">Prisma / SQL</span>
+              <span class="tech-badge">Meta WABA &amp; Graph API</span>
+              <span class="tech-badge">Remotion / HyperFrames</span>
+              <span class="tech-badge">Android / Kotlin</span>
+              <span class="tech-badge">Three.js</span>
+              <span class="tech-badge">Nginx / PM2 / VPS</span>
+              <span class="tech-badge">SEO + GEO/IA</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="section" id="contacto">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">Contacto directo</div>
+            <h2 class="section-title">¿Tienes un proyecto en mente?</h2>
+            <p class="section-desc">
+              Escríbeme directo por el canal que te acomode más. Respondo sin intermediarios.
+            </p>
+          </div>
+        </div>
+
+        <div class="contact-grid">
+          <a href="https://wa.me/56990581549?text=Hola%20Mateo,%20vi%20tu%20portafolio%20y%20me%20gustar%C3%ADa%20cotizar%20un%20proyecto." target="_blank" rel="noopener noreferrer" class="contact-card">
+            <i class="bx bxl-whatsapp"></i>
+            <strong>WhatsApp</strong>
+            <span>+56 9 9058 1549</span>
+          </a>
+
+          <a href="mailto:mandresan@gmail.com" class="contact-card">
+            <i class="bx bx-envelope"></i>
+            <strong>Correo electrónico</strong>
+            <span>mandresan@gmail.com</span>
+          </a>
+
+          <a href="https://github.com/MajajiCL" target="_blank" rel="noopener noreferrer" class="contact-card">
+            <i class="bx bxl-github"></i>
+            <strong>GitHub</strong>
+            <span>github.com/MajajiCL</span>
+          </a>
+
+          <a href="https://agentesautonomoschile.cl" target="_blank" rel="noopener noreferrer" class="contact-card">
+            <i class="bx bx-buildings"></i>
+            <strong>Agentes Autónomos Chile</strong>
+            <span>agentesautonomoschile.cl</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p>© 2026 Mateo Ávila (MajajiCL) · Hecho en Chile.</p>
+      <p>Publicado en GitHub Pages · Todos los proyectos mostrados son reales y verificables.</p>
+    </div>
+  </footer>
+
+  <!-- Project Detail Modal -->
+  <div class="modal-backdrop" id="project-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-panel">
+      <button type="button" class="modal-close" id="modal-close" aria-label="Cerrar ventana">
+        <i class="bx bx-x"></i>
+      </button>
+      <img src="" alt="" class="modal-thumb" id="modal-img">
+      <div class="modal-content">
+        <div style="margin-bottom: 12px;">
+          <span class="status-badge" id="modal-badge" style="position: static;"></span>
+        </div>
+        <div class="card-subtitle" id="modal-subtitle"></div>
+        <h3 class="section-title" id="modal-title" style="font-size: 1.8rem; margin-bottom: 12px;"></h3>
+        <p style="color: var(--fg-secondary);" id="modal-summary"></p>
+        <ul class="modal-highlights" id="modal-highlights"></ul>
+        <div class="stack-list" id="modal-stack"></div>
+        <div class="modal-actions" id="modal-actions"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="projects-data.js"></script>
+  <script src="app.js"></script>
+</body>
 </html>
