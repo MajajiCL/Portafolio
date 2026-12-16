@@ -1,0 +1,17 @@
+# Mateo Ávila (MajajiCL) — Portafolio Profesional
+
+> Emprendedor tecnológico, builder y director técnico IA en Chile. Diseño, posicionamiento SEO/GEO, e-commerce, creación de contenido & CM, manejo de comunidades online, agentes IA sobre WhatsApp Cloud API y apps nativas.
+
+- URL: https://majajicl.github.io/Portafolio/
+- GitHub: https://github.com/MajajiCL
+- Agencia: https://agentesautonomoschile.cl
+- WhatsApp: +56 9 9058 1549
+- Correo: mandresan@gmail.com
+
+## Especialidades
+1. **Sitios Web & Posicionamiento SEO / GEO**: Vite MPA, Next.js 15, GSAP + Lenis, Schema JSON-LD, Search Console, Shopify SEO.
+2. **Creación de Contenido, Reels & Community Management**: Estrategia mensual, reels 9:16, curaduría 3D y análisis de leads (Gravity Talca, Visualissa Chile, Andes Score Rise).
+3. **Comunidades Online**: Portales, Discord, torneos y retención orgánica (La Guarida del Noob, Gravity Talca, Fundación Aire de Colmena Chile).
+4. **E-Commerce & Landings**: Teo o Café, La Finca (SEO Shopify), WowTicket, WowPOS, Supermercado Santa María, OneServidores.
+5. **Agentes IA & Automatización**: WhatsApp CRM Multi-Tenant sobre Meta Cloud API, ValerIA CM & Fábrica de Reels.
+6. **Apps, Datos & I+D**: Combustible Chile (Android/Capacitor GPS), Mateo TV (Android TV Kotlin), Observatorio Territorial Chile, Colmena Robótica (CAD SketchUp Ruby), Alarma LoRa 915 MHz (ESP32).

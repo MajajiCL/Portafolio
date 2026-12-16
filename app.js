@@ -263,7 +263,17 @@
   function renderSpotlight() {
     const grid = document.getElementById("spotlight-grid");
     if (!grid) return;
-    const featured = projects.filter((p) => p.featured).slice(0, 6);
+    const order = [
+      "agentesautonomos",
+      "gravity-talca",
+      "lafinca-seo",
+      "laguarida",
+      "whatsapp-crm",
+      "combustible-chile"
+    ];
+    const featured = order
+      .map((id) => projects.find((p) => p.id === id))
+      .filter(Boolean);
     const spans = ["span-7", "span-5", "span-5", "span-7", "span-7", "span-5"];
     grid.innerHTML = featured.map((p, i) => buildCard(p, true, spans[i] || "")).join("");
     grid.querySelectorAll(".spotlight-card").forEach((c) => attachSpotlight(c, true));
