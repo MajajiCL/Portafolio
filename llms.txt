@@ -2,7 +2,7 @@
 
 > Emprendedor tecnológico, builder y director técnico IA en Chile. Diseño, posicionamiento SEO/GEO, e-commerce, creación de contenido & CM, manejo de comunidades online, agentes IA sobre WhatsApp Cloud API y apps nativas.
 
-- URL: https://majajicl.github.io/Portafolio/
+- URL: https://mateoavila.agentesautonomoschile.cl/
 - GitHub: https://github.com/MajajiCL
 - Agencia: https://agentesautonomoschile.cl
 - WhatsApp: +56 9 9058 1549
