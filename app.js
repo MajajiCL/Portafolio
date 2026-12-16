@@ -57,19 +57,31 @@
     const mouse = { x: -9999, y: -9999, active: false };
     const rand = (a, b) => Math.random() * (b - a) + a;
 
+    const PALETTE = [
+      [251, 146, 60],  // warm amber
+      [56, 189, 248],  // electric sky
+      [192, 132, 252], // soft violet
+      [250, 247, 242]  // cream spark
+    ];
+
     const build = () => {
-      const count = Math.min(120, Math.floor((W * H) / 14000));
-      particles = Array.from({ length: count }, () => {
-        const baseAlpha = rand(0.1, 0.38);
+      const count = Math.min(115, Math.max(46, Math.floor((W * H) / 14500)));
+      particles = Array.from({ length: count }, (_, i) => {
+        const isBokeh = i % 7 === 0;
+        const baseAlpha = isBokeh ? rand(0.14, 0.30) : rand(0.22, 0.56);
+        const pick = Math.random();
+        const rgb = pick < 0.38 ? PALETTE[0] : pick < 0.64 ? PALETTE[1] : pick < 0.82 ? PALETTE[2] : PALETTE[3];
         return {
           x: Math.random() * W,
           y: Math.random() * H,
-          vx: (Math.random() - 0.5) * 0.14,
-          vy: (Math.random() - 0.5) * 0.14,
-          size: rand(0.5, 1.5),
+          vx: (Math.random() - 0.5) * 0.22,
+          vy: rand(-0.24, -0.04),
+          size: isBokeh ? rand(2.6, 5.2) : rand(0.9, 2.0),
+          isBokeh,
+          phase: rand(0, Math.PI * 2),
           alpha: baseAlpha,
           baseAlpha,
-          warm: Math.random() < 0.25
+          rgb
         };
       });
     };
@@ -93,16 +105,16 @@
     document.addEventListener("mouseleave", () => { mouse.active = false; });
 
     let t = 0;
-    const rr = 135 * 135;
+    const rr = 150 * 150;
     const step = () => {
-      t += 0.005;
+      t += 0.008;
       ctx.clearRect(0, 0, W, H);
-      const wx = Math.sin(t * 0.65) * 0.032;
-      const wy = Math.cos(t * 0.45) * 0.012;
+      const wx = Math.sin(t * 0.55) * 0.036;
+      const wy = Math.cos(t * 0.4) * 0.014 - 0.012;
 
       for (const p of particles) {
-        p.vx += wx + Math.sin(p.x * 0.007 + t) * 0.016;
-        p.vy += wy + Math.cos(p.y * 0.007 - t) * 0.01;
+        p.vx += wx + Math.sin(p.x * 0.006 + t) * 0.018;
+        p.vy += wy + Math.cos(p.y * 0.006 - t) * 0.012;
 
         if (mouse.active) {
           const dx = p.x - mouse.x;
@@ -110,32 +122,45 @@
           const d2 = dx * dx + dy * dy;
           if (d2 < rr && d2 > 0.01) {
             const d = Math.sqrt(d2);
-            const falloff = 1 - d / 135;
-            const force = falloff * falloff * 2.6;
+            const falloff = 1 - d / 150;
+            const force = falloff * falloff * 2.2;
             p.vx += (dx / d) * force;
             p.vy += (dy / d) * force;
-            p.alpha = Math.min(0.9, p.baseAlpha + falloff * 0.5);
+            p.alpha = Math.min(0.95, p.baseAlpha + falloff * 0.52);
           } else {
             p.alpha += (p.baseAlpha - p.alpha) * 0.05;
           }
+        } else {
+          p.alpha = p.baseAlpha * (0.72 + 0.28 * Math.sin(t * 2.1 + p.phase));
         }
 
-        p.vx *= 0.94;
-        p.vy *= 0.94;
+        p.vx *= 0.945;
+        p.vy *= 0.945;
         p.x += p.vx;
         p.y += p.vy;
 
-        if (p.x < -5) p.x = W + 5;
-        else if (p.x > W + 5) p.x = -5;
-        if (p.y < -5) p.y = H + 5;
-        else if (p.y > H + 5) p.y = -5;
+        if (p.x < -12) p.x = W + 12;
+        else if (p.x > W + 12) p.x = -12;
+        if (p.y < -12) p.y = H + 12;
+        else if (p.y > H + 12) p.y = -12;
 
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
-        ctx.fillStyle = p.warm
-          ? `rgba(253, 186, 116, ${p.alpha})`
-          : `rgba(250, 247, 242, ${p.alpha})`;
-        ctx.fill();
+        const [r, g, b] = p.rgb;
+        if (p.isBokeh) {
+          const rad = p.size * 3.6;
+          const grad = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, rad);
+          grad.addColorStop(0, `rgba(${r}, ${g}, ${b}, ${p.alpha})`);
+          grad.addColorStop(0.45, `rgba(${r}, ${g}, ${b}, ${p.alpha * 0.35})`);
+          grad.addColorStop(1, `rgba(${r}, ${g}, ${b}, 0)`);
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, rad, 0, Math.PI * 2);
+          ctx.fillStyle = grad;
+          ctx.fill();
+        } else {
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(${r}, ${g}, ${b}, ${p.alpha})`;
+          ctx.fill();
+        }
       }
       requestAnimationFrame(step);
     };
