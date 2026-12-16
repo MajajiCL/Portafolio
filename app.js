@@ -5,10 +5,11 @@
 
   const CATEGORY_META = [
     { id: "all", label: "Todos" },
-    { id: "produccion", label: "En Producción" },
+    { id: "produccion", label: "Webs en Vivo" },
     { id: "ecommerce", label: "E-Commerce & Landings" },
+    { id: "marketing", label: "CM, SEO & Marcas" },
     { id: "ia", label: "IA & Automatización" },
-    { id: "apps", label: "Apps & Datos" }
+    { id: "apps", label: "Apps, Datos & IoT" }
   ];
 
   const state = {
@@ -34,8 +35,14 @@
   const liveCount = projects.filter((p) => p.statusType === "live" || p.statusType === "vps").length;
   const mTotal = document.getElementById("m-total");
   const mLive = document.getElementById("m-live");
+  const aTotal = document.getElementById("about-total");
+  const aLive = document.getElementById("about-live");
+  const navArch = document.getElementById("nav-archive-count");
   if (mTotal) mTotal.textContent = String(projects.length);
   if (mLive) mLive.textContent = String(liveCount);
+  if (aTotal) aTotal.textContent = String(projects.length);
+  if (aLive) aLive.textContent = String(liveCount);
+  if (navArch) navArch.textContent = String(projects.length);
 
   /* ---------- Interactive Particle Field (ported from AAC) ---------- */
   (function initParticles() {

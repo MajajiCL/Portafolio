@@ -548,6 +548,160 @@ window.PORTFOLIO_PROJECTS = [
       "Versiones separadas en GitHub para Android Kotlin, Java Web y base de datos."
     ],
     stack: ["JavaScript", "Java Web", "Kotlin Android", "SQL"]
+  },
+  {
+    id: "gravity-talca",
+    title: "Gravity Climbing Talca",
+    subtitle: "Community Manager, Marketing & Análisis de Leads",
+    domain: "Instagram · Plan Marketing Talca",
+    category: "marketing",
+    status: "Cliente activo",
+    statusType: "live",
+    featured: false,
+    thumb: "assets/thumbs/gravity-talca.webp",
+    corridor: "assets/corridor-v2/04-gravity.webp",
+    liveUrl: "https://instagram.com/gravitytalca",
+    repoUrl: null,
+    summary:
+      "Gestión integral de redes sociales y marketing para el muro de escalada Gravity Talca: plan mensual, calendario editorial, reels en terreno y análisis real de conversión en DMs.",
+    highlights: [
+      "Auditoría real de 459 DMs de Instagram identificando 205 leads (88% orgánicos) y oportunidad de seguimiento comercial.",
+      "Planificación mensual, métricas por pieza a 7 días y campañas locales de primera visita y recambio de bloques.",
+      "Producción de reels y contenido vertical enfocado en captar nuevos escaladores en Talca."
+    ],
+    stack: ["Community Manager", "Marketing Local", "Reels", "Analítica DMs"]
+  },
+  {
+    id: "lafinca-seo",
+    title: "La Finca (Shopify SEO & GSC)",
+    subtitle: "Auditoría SEO técnica, Schema y Search Console",
+    domain: "lafinca.io · Shopify",
+    category: "marketing",
+    status: "Entregado",
+    statusType: "live",
+    featured: false,
+    thumb: "assets/thumbs/lafinca-seo.webp",
+    corridor: "assets/corridor-v2/10-lafinca.webp",
+    liveUrl: "https://lafinca.io",
+    repoUrl: null,
+    summary:
+      "Optimización SEO completa sobre Shopify para tienda chilena de café y máquinas: Schema JSON-LD en vivo, 70 redirecciones, 76 fichas optimizadas sin tocar variantes y diagnóstico de Search Console.",
+    highlights: [
+      "76 productos actualizados con títulos y metadescripciones SEO preservando todas sus variantes en Shopify.",
+      "Implementación de Schema JSON-LD y 70 redirecciones limpias verificadas automáticamente por scripts Python.",
+      "Análisis de Search Console (39.223 impresiones) + guía accionable de 6 páginas en PDF para elevar el CTR."
+    ],
+    stack: ["Shopify SEO", "JSON-LD", "Google Search Console", "Python QA"]
+  },
+  {
+    id: "wowticket",
+    title: "WowTicket (Webs, Marca & App)",
+    subtitle: "Landing B2B Organizadores, Brand System & App Móvil",
+    domain: "wowticket.cl · Next.js 15",
+    category: "ecommerce",
+    status: "Entregado",
+    statusType: "vps",
+    featured: false,
+    thumb: "assets/thumbs/wowticket.webp",
+    corridor: "assets/corridor-v2/08-wowticket.webp",
+    liveUrl: "https://wowticket.cl",
+    repoUrl: null,
+    summary:
+      "Suite digital para la ticketera WowTicket: landing para productores de eventos en Next.js 15 con carrusel conectado a su API de eventos, rediseño del manual de marca y soporte en app móvil.",
+    highlights: [
+      "Landing B2B en Next.js 15 + React 19 con partículas, Lenis y carrusel sincronizado por cron desde la API de eventos.",
+      "Rediseño completo de brand.wowticket.cl con pack de logos, paletas y ecosistema (Ticketera, WowPOS, Embajadores).",
+      "Soporte en app móvil (EAS/Android): vectorización SVG del logo y animación fluida de splash sin tirones."
+    ],
+    stack: ["Next.js 15", "React 19", "Brand System", "Android / EAS"]
+  },
+  {
+    id: "visualissa",
+    title: "Visualissa Chile",
+    subtitle: "Curaduría 3D, Contenido B2B & Publicación Meta",
+    domain: "visualissa.com · @visualissacl",
+    category: "marketing",
+    status: "En operación",
+    statusType: "live",
+    featured: false,
+    thumb: "assets/thumbs/visualissa.webp",
+    corridor: "assets/corridor-v2/12-visualissa.webp",
+    liveUrl: "https://visualissa.com",
+    repoUrl: null,
+    summary:
+      "Estrategia y fábrica de contenido B2B orientada a fabricantes de cocinas y muebles en Chile: curaduría de renders 3D reales, piezas gráficas, reels con voz y publicación en Meta.",
+    highlights: [
+      "Curaduría visual limpia sobre banco real de renders 3D de cocinas y clósets a medida.",
+      "Guiones y piezas enfocadas en muebleros y carpinteros (del plano de fabricación al render 360°).",
+      "Publicación programada en Instagram (@visualissacl) y Facebook vía pipeline propio."
+    ],
+    stack: ["Branding", "Contenido B2B", "Renders 3D", "Meta Graph API"]
+  },
+  {
+    id: "andesrise",
+    title: "Andes Score Rise",
+    subtitle: "Estrategia y Contenido · Liga Nacional de Boulder",
+    domain: "andesrise.com · @andesscorerise",
+    category: "marketing",
+    status: "Banco producido",
+    statusType: "demo",
+    featured: false,
+    thumb: "assets/thumbs/andesrise.webp",
+    corridor: "assets/corridor-v2/04-gravity.webp",
+    liveUrl: "https://andesrise.com",
+    repoUrl: null,
+    summary:
+      "Sistema editorial y banco visual para el circuito competitivo de boulder en Chile: carruseles, historias y reels explicando la mecánica de 1.000 puntos repartidos por bloque.",
+    highlights: [
+      "6 carruseles y 24 historias (83 piezas visuales) más 8 reels en formato vertical con metraje real de escalada.",
+      "Identidad diferenciada en paleta oficial Navy + Rojo y lenguaje técnico de boulder chileno.",
+      "Estrategia colaborativa pensada para amplificarse junto a muros sede como Gravity Talca."
+    ],
+    stack: ["Estrategia Digital", "Carruseles & Reels", "Diseño Editorial", "Deporte"]
+  },
+  {
+    id: "colmena-robotica",
+    title: "Colmena Robótica Autónoma",
+    subtitle: "Ingeniería CAD paramétrica en SketchUp Ruby + IoT",
+    domain: "I+D · SketchUp Ruby + Mecánica",
+    category: "apps",
+    status: "I+D CAD",
+    statusType: "app",
+    featured: false,
+    thumb: "assets/thumbs/colmena-robotica.webp",
+    corridor: "assets/corridor-v2/09-colmena.webp",
+    liveUrl: null,
+    repoUrl: null,
+    summary:
+      "Diseño mecánico paramétrico en Ruby/SketchUp de una colmena Langstroth automatizada con mástil telescópico, visión óptica para detección de varroa, celda de carga y despiece completo.",
+    highlights: [
+      "201 piezas paramétricas generadas por código con 0 solapes mecánicos verificados por script QA.",
+      "Respeto estricto del espacio de abeja (6,35–9,53 mm), paso de marco de 36,51 mm y despiece de 57 piezas de madera.",
+      "Cálculo estructural de viento (estabilidad hasta 150 km/h con anclaje) y óptica de 17,5 px/mm."
+    ],
+    stack: ["SketchUp Ruby", "CAD Paramétrico", "IoT / Visión", "Ingeniería"]
+  },
+  {
+    id: "alarma-lora",
+    title: "Alarma Perimetral LoRa 915 MHz",
+    subtitle: "Hardware IoT · ESP32 + RFM95W para parcelas",
+    domain: "Hardware · ESP32 + LoRa P2P",
+    category: "apps",
+    status: "Validado Wokwi",
+    statusType: "app",
+    featured: false,
+    thumb: "assets/thumbs/alarma-lora.webp",
+    corridor: "assets/corridor-v2/16-crm-ia.webp",
+    liveUrl: null,
+    repoUrl: null,
+    summary:
+      "Sistema de alarma perimetral inalámbrica de largo alcance diseñado para terrenos de 3.926 m² (258 m de diagonal) atravesando muros de hormigón con nodos ESP32 + LoRa 915 MHz.",
+    highlights: [
+      "Enlace P2P en 915 MHz (banda ISM SUBTEL Chile, SF10, 20 dBm, CRC) con firmware TX y RX dedicados.",
+      "Detección por interrupción optoaislada, debounce de 10 s, ráfaga de 3 paquetes y relés para sirena 12V + foco 220V.",
+      "Ciclo completo TX → RX → sirena + foco → timeout de 45 s validado en simulación Wokwi."
+    ],
+    stack: ["ESP32", "LoRa 915 MHz", "C++ Firmware", "Electrónica"]
   }
 ];
 
@@ -557,55 +711,55 @@ window.PORTFOLIO_CAPABILITIES = [
     index: "01",
     short: "Webs & SEO / GEO",
     title: "Sitios web diseñados para posicionar y convertir",
-    desc: "Nada de plantillas lentas. Construyo sitios estáticos multipágina (Vite MPA) o Next.js con HTML real por URL, animaciones medidas (GSAP + Lenis) y nivelación completa para Google y motores de IA.",
+    desc: "Construyo sitios estáticos multipágina (Vite MPA) o Next.js con HTML real por URL, animaciones medidas (GSAP + Lenis), SEO técnico en Shopify y nivelación para Google y motores de IA.",
     deliverables: [
-      "Arquitectura Vite MPA o Next.js 15 con carga ultrarrápida y cero bloat.",
-      "SEO técnico real: JSON-LD @graph, sitemaps con imágenes, llms.txt e IndexNow.",
-      "Verificación visual en escritorio y móvil + despliegue en cPanel, VPS o GitHub Pages."
+      "Arquitectura Vite MPA o Next.js 15 con carga ultrarrápida y verificación visual escritorio/móvil.",
+      "SEO técnico real: auditorías GSC, Shopify, JSON-LD @graph, sitemaps con imágenes, llms.txt e IndexNow.",
+      "Despliegue controlado en cPanel, VPS Nginx o GitHub Pages."
     ],
-    stack: ["Next.js 15", "Vite MPA", "Tailwind CSS", "GSAP + Lenis", "JSON-LD", "llms.txt"],
-    examples: ["agentesautonomos", "nutriendo", "raisur", "tiocv"]
+    stack: ["Next.js 15", "Vite MPA", "Shopify SEO", "GSAP + Lenis", "JSON-LD", "llms.txt"],
+    examples: ["agentesautonomos", "nutriendo", "raisur", "tiocv", "lafinca-seo"]
+  },
+  {
+    id: "marketing",
+    index: "02",
+    short: "CM, Marcas & Reels",
+    title: "Community Management, estrategia y fábrica de contenido",
+    desc: "Manejo de redes, planes mensuales, analítica real de DMs/leads, curaduría visual y pipelines automatizados de reels, carruseles e historias para marcas chilenas.",
+    deliverables: [
+      "Planificación mensual, calendarios de contenido y auditoría real de conversaciones y leads en Instagram.",
+      "Producción de reels 9:16 (Remotion, HyperFrames, FFmpeg, EBU R128) y piezas gráficas con identidad de marca.",
+      "Publicación y monitoreo multimarca vía Meta Graph API."
+    ],
+    stack: ["Community Manager", "Estrategia", "Remotion", "HyperFrames", "Meta Graph API", "Branding"],
+    examples: ["gravity-talca", "visualissa", "andesrise", "valeria-cm"]
   },
   {
     id: "ecommerce",
-    index: "02",
+    index: "03",
     short: "E-Commerce & Sistemas",
-    title: "Tiendas online, catálogos y operación real",
-    desc: "Desde tiendas de nicho con identidad propia hasta plataformas completas de supermercado con inventario, lectura de códigos de balanza EAN-13 y paneles operativos.",
+    title: "Tiendas online, ticketeras y operación comercial",
+    desc: "Desde tiendas de especialidad con identidad propia hasta plataformas completas de supermercado con inventario/OMS, lectura de balanza EAN-13 y ecosistemas de eventos.",
     deliverables: [
-      "Catálogos rápidos con filtros instantáneos, packs y fichas estructuradas (OfferCatalog).",
-      "Integración con paneles administrativos, inventario, balanzas y flujos de pedido.",
-      "Conversión limpia hacia checkout o pedido asistido por WhatsApp."
+      "Catálogos rápidos con filtros, packs y fichas estructuradas (OfferCatalog / OnlineStore).",
+      "Integración con paneles administrativos, inventario, balanzas EAN-13 y APIs de eventos en vivo.",
+      "Flujos directos a pago o pedido asistido por WhatsApp."
     ],
     stack: ["E-Commerce", "React / Next.js", "OMS / Inventario", "EAN-13", "Nginx VPS"],
-    examples: ["teocafe", "santa-maria", "oneservidores", "wowpos"]
+    examples: ["teocafe", "santa-maria", "wowticket", "oneservidores"]
   },
   {
     id: "ia",
-    index: "03",
-    short: "Agentes IA & CRM",
-    title: "WhatsApp CRM multi-tenant y empleados digitales",
-    desc: "Operación comercial automatizada sobre la API oficial de Meta WhatsApp Business (WABA): agentes que atienden consultas, califican leads y derivan a humanos cuando corresponde.",
-    deliverables: [
-      "Conexión oficial Meta Cloud API con panel en tiempo real (Socket.IO) y control humano.",
-      "Entrenamiento con reglas de negocio reales, trazabilidad y cumplimiento Ley 21.719.",
-      "Infraestructura estable en VPS con PM2 y respaldos cifrados."
-    ],
-    stack: ["Node.js", "Meta WABA API", "Socket.IO", "LLMs", "PM2 / VPS"],
-    examples: ["whatsapp-crm", "agentesautonomos", "debate-mediator"]
-  },
-  {
-    id: "video-apps",
     index: "04",
-    short: "Fábrica de Video & Apps",
-    title: "Pipelines audiovisuales y aplicaciones nativas",
-    desc: "Fábricas de reels y piezas gráficas multimarca con render programático (Remotion, HyperFrames, FFmpeg) más aplicaciones nativas para Android, Android TV y visualizadores de datos.",
+    short: "Agentes IA, Apps & IoT",
+    title: "WhatsApp CRM multi-tenant, apps nativas e ingeniería I+D",
+    desc: "Agentes comerciales 24/7 sobre Meta WhatsApp Business API (WABA), aplicaciones móviles Android / Android TV, observatorios de datos abiertos y prototipos de hardware/CAD.",
     deliverables: [
-      "Render automatizado 9:16 con subtítulos sincronizados, audio EBU R128 y publicación Meta.",
-      "Apps Android / Android TV (Kotlin, Capacitor) con GPS nativo y canal de actualizaciones OTA.",
-      "Herramientas web interactivas, datos abiertos (Python) y prototipos WebGL / Three.js."
+      "WhatsApp CRM propio en producción (Socket.IO, Meta Cloud API, control humano y Ley 21.719).",
+      "Apps Android / Android TV (Kotlin, Capacitor, GPS/OSM, canal OTA) y visualizaciones en Python.",
+      "Prototipado de ingeniería: CAD paramétrico en SketchUp Ruby y enlaces de radio ESP32 LoRa."
     ],
-    stack: ["Remotion", "HyperFrames", "FFmpeg", "Kotlin", "Capacitor", "Python", "Three.js"],
-    examples: ["valeria-cm", "combustible-chile", "mateo-tv", "observatorio"]
+    stack: ["Node.js", "Meta WABA API", "Kotlin / Android TV", "Capacitor", "Python", "ESP32 LoRa", "SketchUp Ruby"],
+    examples: ["whatsapp-crm", "combustible-chile", "mateo-tv", "colmena-robotica", "alarma-lora"]
   }
 ];
