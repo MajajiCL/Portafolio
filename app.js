@@ -524,6 +524,7 @@
 
     // 2. Hero corridor + headline scroll parallax
     const heroCorridor = document.getElementById("hero-corridor");
+    const heroFace = document.getElementById("hero-face");
     const heroInner = document.getElementById("hero-inner");
     const heroSection = document.getElementById("inicio");
     if (heroCorridor && heroSection) {
@@ -531,6 +532,15 @@
         yPercent: 14,
         scale: 1.07,
         opacity: 0.45,
+        ease: "none",
+        scrollTrigger: { trigger: heroSection, start: "top top", end: "bottom top", scrub: true }
+      });
+    }
+    if (heroFace && heroSection) {
+      gsap.to(heroFace, {
+        y: -36,
+        scale: 0.92,
+        opacity: 0.25,
         ease: "none",
         scrollTrigger: { trigger: heroSection, start: "top top", end: "bottom top", scrub: true }
       });

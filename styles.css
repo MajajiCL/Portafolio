@@ -176,15 +176,22 @@ textarea {
 }
 
 .brand-avatar {
-  width: 30px;
-  height: 30px;
+  width: 32px;
+  height: 32px;
   border-radius: 50%;
-  background: linear-gradient(135deg, var(--accent), #fb923c);
-  color: #050608;
+  background: radial-gradient(circle at 50% 35%, rgba(249, 115, 22, 0.35), #11141c 75%);
+  border: 1px solid rgba(249, 115, 22, 0.5);
+  overflow: hidden;
   display: grid;
   place-items: center;
-  font-weight: 800;
-  font-size: 0.85rem;
+  flex-shrink: 0;
+}
+
+.brand-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 25%;
 }
 
 .brand small {
@@ -411,17 +418,39 @@ textarea {
   display: block;
 }
 
-/* Center floating horizon glow & emblem */
+/* Center floating horizon glow & portrait emblem (exact Tío CV .corr-logo technique) */
 .corr-horizon-glow {
   position: absolute;
   z-index: 2;
   left: 50%;
   top: 33%;
-  width: 34cqw;
-  height: 22cqw;
+  width: 36cqw;
+  height: 24cqw;
   transform: translate(-50%, -50%);
-  background: radial-gradient(ellipse at center, rgba(5, 6, 8, 0.92) 0%, rgba(5, 6, 8, 0.55) 45%, transparent 75%);
+  background:
+    radial-gradient(ellipse at 50% 42%, rgba(249, 115, 22, 0.22) 0%, rgba(5, 6, 8, 0.88) 42%, transparent 74%);
   pointer-events: none;
+}
+
+.corr-logo {
+  position: absolute;
+  z-index: 4;
+  left: 50%;
+  top: calc(33% - 3.5cqw);
+  width: 15cqw;
+  margin-left: -7.5cqw;
+  transform: translateY(-50%);
+  pointer-events: none;
+  filter:
+    drop-shadow(0 0 1.4cqw #050608)
+    drop-shadow(0 0 3.6cqw rgba(5, 6, 8, 0.98))
+    drop-shadow(0 -0.3cqw 2cqw rgba(249, 115, 22, 0.28));
+}
+
+.corr-logo img {
+  width: 100%;
+  height: auto;
+  display: block;
 }
 
 .hero-veil {
@@ -562,8 +591,13 @@ textarea {
     width: 76cqw;
     height: 44cqw;
   }
+  .corr-logo {
+    top: calc(44cqw + 1cqw);
+    width: 40cqw;
+    margin-left: -20cqw;
+  }
   .hero-inner {
-    padding-top: 84cqw;
+    padding-top: 86cqw;
     padding-bottom: 44px;
   }
 }
