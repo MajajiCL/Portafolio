@@ -51,18 +51,18 @@
     const rand = (a, b) => Math.random() * (b - a) + a;
 
     const build = () => {
-      const count = Math.min(130, Math.floor((W * H) / 13000));
+      const count = Math.min(120, Math.floor((W * H) / 14000));
       particles = Array.from({ length: count }, () => {
-        const baseAlpha = rand(0.12, 0.42);
+        const baseAlpha = rand(0.1, 0.38);
         return {
           x: Math.random() * W,
           y: Math.random() * H,
           vx: (Math.random() - 0.5) * 0.14,
           vy: (Math.random() - 0.5) * 0.14,
-          size: rand(0.5, 1.6),
+          size: rand(0.5, 1.5),
           alpha: baseAlpha,
           baseAlpha,
-          warm: Math.random() < 0.28
+          warm: Math.random() < 0.25
         };
       });
     };
@@ -90,12 +90,12 @@
     const step = () => {
       t += 0.005;
       ctx.clearRect(0, 0, W, H);
-      const wx = Math.sin(t * 0.65) * 0.035;
-      const wy = Math.cos(t * 0.45) * 0.014;
+      const wx = Math.sin(t * 0.65) * 0.032;
+      const wy = Math.cos(t * 0.45) * 0.012;
 
       for (const p of particles) {
-        p.vx += wx + Math.sin(p.x * 0.007 + t) * 0.018;
-        p.vy += wy + Math.cos(p.y * 0.007 - t) * 0.012;
+        p.vx += wx + Math.sin(p.x * 0.007 + t) * 0.016;
+        p.vy += wy + Math.cos(p.y * 0.007 - t) * 0.01;
 
         if (mouse.active) {
           const dx = p.x - mouse.x;
@@ -104,10 +104,10 @@
           if (d2 < rr && d2 > 0.01) {
             const d = Math.sqrt(d2);
             const falloff = 1 - d / 135;
-            const force = falloff * falloff * 2.8;
+            const force = falloff * falloff * 2.6;
             p.vx += (dx / d) * force;
             p.vy += (dy / d) * force;
-            p.alpha = Math.min(0.95, p.baseAlpha + falloff * 0.55);
+            p.alpha = Math.min(0.9, p.baseAlpha + falloff * 0.5);
           } else {
             p.alpha += (p.baseAlpha - p.alpha) * 0.05;
           }
@@ -171,9 +171,9 @@
       el.style.setProperty("--mx", `${x}px`);
       el.style.setProperty("--my", `${y}px`);
       if (withTilt && !reduced && window.innerWidth > 1024) {
-        const rx = ((y / r.height) - 0.5) * -4;
-        const ry = ((x / r.width) - 0.5) * 4;
-        el.style.transform = `perspective(1100px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translateY(-4px)`;
+        const rx = ((y / r.height) - 0.5) * -3;
+        const ry = ((x / r.width) - 0.5) * 3;
+        el.style.transform = `perspective(1200px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translateY(-3px)`;
       }
     });
     el.addEventListener("pointerleave", () => {
@@ -181,56 +181,59 @@
     });
   }
 
-  /* ---------- Render Top 6 Flagship Spotlight Cards ---------- */
   function statusBadgeHtml(p) {
-    const dot = p.statusType === "live" ? '<span class="live-dot" style="width:6px;height:6px;"></span>' : "";
+    const dot = p.statusType === "live" ? '<span class="live-dot" style="width:5px;height:5px;"></span>' : "";
     return `<span class="status-pill status-${p.statusType}">${dot}${p.status}</span>`;
   }
 
+  function buildCard(p, isSpotlight = false, spanClass = "") {
+    const liveLink = p.liveUrl
+      ? `<a href="${p.liveUrl}" target="_blank" rel="noopener noreferrer" class="text-link">Visitar sitio ↗</a>`
+      : "";
+    const repoLink = p.repoUrl
+      ? `<a href="${p.repoUrl}" target="_blank" rel="noopener noreferrer" class="text-link text-link-muted">GitHub</a>`
+      : "";
+    const cls = isSpotlight ? `spotlight-card ${spanClass}` : "archive-card";
+    const imgCls = isSpotlight ? "parallax-thumb" : "";
+    const revealAttr = isSpotlight ? "data-reveal" : "";
+
+    return `
+      <article class="${cls}" ${revealAttr}>
+        <div class="preview-shell" data-open="${p.id}" role="button" tabindex="0" aria-label="Ver detalles de ${p.title}">
+          <div class="preview-chrome">
+            <div class="browser-dots"><i></i><i></i><i></i></div>
+            <div class="browser-url">${p.domain || p.subtitle}</div>
+            ${statusBadgeHtml(p)}
+          </div>
+          <div class="preview-viewport">
+            <img src="${p.thumb}" alt="Captura de ${p.title}" loading="lazy" width="1200" height="750" class="${imgCls}">
+          </div>
+        </div>
+        <div class="card-content">
+          <div class="card-meta">
+            <span class="card-sub">${p.subtitle}</span>
+          </div>
+          <h3 class="card-heading">${p.title}</h3>
+          <p class="card-desc">${p.summary}</p>
+          <div class="card-links">
+            <div class="link-group">
+              ${liveLink}
+              ${repoLink}
+            </div>
+            <button type="button" class="text-link text-link-muted" data-open="${p.id}">Ver ficha →</button>
+          </div>
+        </div>
+      </article>
+    `;
+  }
+
+  /* ---------- Render Top 6 Flagship Spotlight Cards ---------- */
   function renderSpotlight() {
     const grid = document.getElementById("spotlight-grid");
     if (!grid) return;
     const featured = projects.filter((p) => p.featured).slice(0, 6);
     const spans = ["span-7", "span-5", "span-5", "span-7", "span-7", "span-5"];
-
-    grid.innerHTML = featured.map((p, idx) => {
-      const liveBtn = p.liveUrl
-        ? `<a href="${p.liveUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-cream btn-sm">Visitar sitio ↗</a>`
-        : "";
-      const repoBtn = p.repoUrl
-        ? `<a href="${p.repoUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-glass btn-sm">Código</a>`
-        : "";
-      return `
-        <article class="spotlight-card ${spans[idx] || ""}" data-reveal>
-          <div class="browser-frame" data-open="${p.id}" role="button" tabindex="0" aria-label="Ver detalles de ${p.title}">
-            <div class="browser-bar">
-              <div class="browser-dots"><i></i><i></i><i></i></div>
-              <div class="browser-url">${p.domain || p.subtitle}</div>
-            </div>
-            <div class="browser-viewport">
-              <img src="${p.thumb}" alt="Captura de ${p.title}" loading="lazy" width="1200" height="750" class="parallax-thumb">
-            </div>
-          </div>
-          <div class="spotlight-body">
-            <div class="card-meta-row">
-              <span class="card-eyebrow">${p.subtitle}</span>
-              ${statusBadgeHtml(p)}
-            </div>
-            <h3 class="spotlight-title">${p.title}</h3>
-            <p class="spotlight-desc">${p.summary}</p>
-            <div class="stack-row">
-              ${p.stack.map((s) => `<span class="chip">${s}</span>`).join("")}
-            </div>
-            <div class="card-footer">
-              ${liveBtn}
-              ${repoBtn}
-              <button type="button" class="btn btn-glass btn-sm btn-detail" data-open="${p.id}">Ver detalles</button>
-            </div>
-          </div>
-        </article>
-      `;
-    }).join("");
-
+    grid.innerHTML = featured.map((p, i) => buildCard(p, true, spans[i] || "")).join("");
     grid.querySelectorAll(".spotlight-card").forEach((c) => attachSpotlight(c, true));
     bindModalTriggers(grid);
   }
@@ -276,49 +279,12 @@
       return;
     }
 
-    grid.innerHTML = list.map((p) => {
-      const liveBtn = p.liveUrl
-        ? `<a href="${p.liveUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Ver sitio ↗</a>`
-        : "";
-      const repoBtn = p.repoUrl
-        ? `<a href="${p.repoUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-glass btn-sm">GitHub</a>`
-        : "";
-      return `
-        <article class="archive-card">
-          <div class="browser-frame" data-open="${p.id}" role="button" tabindex="0" aria-label="Ampliar ${p.title}">
-            <div class="browser-bar">
-              <div class="browser-dots"><i></i><i></i><i></i></div>
-              <div class="browser-url">${p.domain || p.subtitle}</div>
-            </div>
-            <div class="browser-viewport">
-              <img src="${p.thumb}" alt="Miniatura de ${p.title}" loading="lazy" width="1200" height="750">
-            </div>
-          </div>
-          <div class="archive-body">
-            <div class="card-meta-row">
-              <span class="card-eyebrow">${p.subtitle}</span>
-              ${statusBadgeHtml(p)}
-            </div>
-            <h3 class="archive-title">${p.title}</h3>
-            <p class="archive-desc">${p.summary}</p>
-            <div class="stack-row">
-              ${p.stack.slice(0, 4).map((s) => `<span class="chip">${s}</span>`).join("")}
-            </div>
-            <div class="card-footer">
-              ${liveBtn}
-              ${repoBtn}
-              <button type="button" class="btn btn-glass btn-sm btn-detail" data-open="${p.id}">Detalles</button>
-            </div>
-          </div>
-        </article>
-      `;
-    }).join("");
-
+    grid.innerHTML = list.map((p) => buildCard(p, false)).join("");
     grid.querySelectorAll(".archive-card").forEach((c) => attachSpotlight(c, false));
     bindModalTriggers(grid);
   }
 
-  /* ---------- Render Interactive Capabilities Switcher ---------- */
+  /* ---------- Interactive Capabilities Switcher ---------- */
   function renderCapabilities() {
     const tabs = document.getElementById("cap-tabs");
     const panel = document.getElementById("cap-panel");
@@ -327,7 +293,7 @@
     tabs.innerHTML = capabilities.map((c) => `
       <button type="button" class="cap-tab ${c.id === state.capId ? "active" : ""}" data-cap="${c.id}" role="tab" aria-selected="${c.id === state.capId}">
         <span class="cap-num">${c.index}</span>
-        <span><strong>${c.short}</strong></span>
+        <strong>${c.short}</strong>
       </button>
     `).join("");
 
@@ -350,7 +316,7 @@
     panel.innerHTML = `
       <div>
         <div class="kicker">Vertical ${active.index} · ${active.short}</div>
-        <h3 style="margin-bottom:14px;">${active.title}</h3>
+        <h3 style="margin-bottom:12px;">${active.title}</h3>
         <p>${active.desc}</p>
       </div>
       <ul class="cap-list">
@@ -361,7 +327,7 @@
           ${active.stack.map((s) => `<span class="chip">${s}</span>`).join("")}
         </div>
         <div class="cap-examples">
-          <span style="font-family:var(--font-mono);font-size:0.72rem;color:var(--ink-muted);align-self:center;margin-right:4px;">EJEMPLOS REALES:</span>
+          <span style="font-family:var(--font-mono);font-size:0.7rem;color:var(--ink-muted);align-self:center;margin-right:4px;">VER EN ACCIÓN:</span>
           ${exHtml}
         </div>
       </div>
@@ -369,7 +335,7 @@
     bindModalTriggers(panel);
   }
 
-  /* ---------- Cinematic Lightbox Modal (with Prev/Next) ---------- */
+  /* ---------- Lightbox Modal ---------- */
   const modal = document.getElementById("project-modal");
   const mDomain = document.getElementById("modal-domain");
   const mImg = document.getElementById("modal-img");
@@ -403,11 +369,10 @@
       acts.push(`<a href="${p.liveUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Abrir sitio en vivo ↗</a>`);
     }
     if (p.repoUrl) {
-      acts.push(`<a href="${p.repoUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-glass">Ver repositorio en GitHub</a>`);
+      acts.push(`<a href="${p.repoUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-glass">Ver repositorio</a>`);
     }
     acts.push(`<a href="#contacto" class="btn btn-glass" id="modal-quote-btn">Cotizar algo similar</a>`);
     mActions.innerHTML = acts.join("");
-
     document.getElementById("modal-quote-btn")?.addEventListener("click", closeModal);
 
     modal.classList.add("open");
@@ -456,13 +421,12 @@
     if (e.key === "ArrowRight") stepModal(1);
   });
 
-  /* ---------- Search Input ---------- */
   document.getElementById("project-search")?.addEventListener("input", (e) => {
     state.query = e.target.value;
     renderArchive();
   });
 
-  /* ---------- Interactive WhatsApp Cotizador (Playbook §6) ---------- */
+  /* ---------- Interactive WhatsApp Cotizador ---------- */
   document.querySelectorAll(".quote-type").forEach((btn) => {
     btn.addEventListener("click", () => {
       document.querySelectorAll(".quote-type").forEach((b) => b.classList.remove("active"));
@@ -487,13 +451,12 @@
     window.open(`https://wa.me/56990581549?text=${encodeURIComponent(lines.join("\n"))}`, "_blank", "noopener,noreferrer");
   });
 
-  /* ---------- Initial Render ---------- */
   renderSpotlight();
   renderFilters();
   renderArchive();
   renderCapabilities();
 
-  /* ---------- Lenis Smooth Scroll + GSAP ScrollTrigger Choreography ---------- */
+  /* ---------- Lenis Smooth Scroll + GSAP ScrollTrigger ---------- */
   function initMotion() {
     if (reduced || typeof window.gsap === "undefined" || typeof window.ScrollTrigger === "undefined") {
       revealAll();
@@ -506,13 +469,12 @@
     document.documentElement.dataset.gsapOk = "1";
 
     if (typeof window.Lenis !== "undefined") {
-      lenis = new window.Lenis({ duration: 1.08, smoothWheel: true, touchMultiplier: 1.5 });
+      lenis = new window.Lenis({ duration: 1.05, smoothWheel: true, touchMultiplier: 1.5 });
       lenis.on("scroll", ScrollTrigger.update);
       gsap.ticker.add((time) => lenis.raf(time * 1000));
       gsap.ticker.lagSmoothing(0);
     }
 
-    // 1. Top hairline progress bar
     const progress = document.getElementById("scroll-progress");
     if (progress) {
       gsap.to(progress, {
@@ -522,24 +484,24 @@
       });
     }
 
-    // 2. Hero corridor + headline scroll parallax
     const heroCorridor = document.getElementById("hero-corridor");
     const heroFace = document.getElementById("hero-face");
     const heroInner = document.getElementById("hero-inner");
     const heroSection = document.getElementById("inicio");
+
     if (heroCorridor && heroSection) {
       gsap.to(heroCorridor, {
         yPercent: 14,
-        scale: 1.07,
-        opacity: 0.45,
+        scale: 1.06,
+        opacity: 0.4,
         ease: "none",
         scrollTrigger: { trigger: heroSection, start: "top top", end: "bottom top", scrub: true }
       });
     }
     if (heroFace && heroSection) {
       gsap.to(heroFace, {
-        y: -36,
-        scale: 0.92,
+        y: -34,
+        scale: 0.94,
         opacity: 0.25,
         ease: "none",
         scrollTrigger: { trigger: heroSection, start: "top top", end: "bottom top", scrub: true }
@@ -547,23 +509,22 @@
     }
     if (heroInner && heroSection) {
       gsap.to(heroInner, {
-        y: -48,
+        y: -44,
         ease: "none",
         scrollTrigger: { trigger: heroSection, start: "top top", end: "bottom top", scrub: true }
       });
     }
 
-    // 3. Browser-frame subtle depth zoom on scroll (zero edge clipping)
     document.querySelectorAll(".parallax-thumb").forEach((img) => {
       gsap.fromTo(
         img,
         { scale: 1.0, yPercent: 0 },
         {
-          scale: 1.045,
+          scale: 1.04,
           yPercent: -2,
           ease: "none",
           scrollTrigger: {
-            trigger: img.closest(".browser-frame"),
+            trigger: img.closest(".preview-shell"),
             start: "top bottom",
             end: "bottom top",
             scrub: true
@@ -572,18 +533,16 @@
       );
     });
 
-    // 4. Staggered reveal on scroll
     document.querySelectorAll("[data-reveal]").forEach((el) => {
       gsap.to(el, {
         opacity: 1,
         y: 0,
-        duration: 0.8,
+        duration: 0.78,
         ease: "power3.out",
         scrollTrigger: { trigger: el, start: "top 88%", once: true }
       });
     });
 
-    // Smooth anchor links with Lenis
     document.querySelectorAll('a[href^="#"]').forEach((a) => {
       a.addEventListener("click", (e) => {
         const id = a.getAttribute("href");
@@ -591,7 +550,7 @@
         const target = document.querySelector(id);
         if (!target) return;
         e.preventDefault();
-        if (lenis) lenis.scrollTo(target, { offset: -86 });
+        if (lenis) lenis.scrollTo(target, { offset: -84 });
         else target.scrollIntoView({ behavior: "smooth" });
       });
     });
