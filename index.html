@@ -1,299 +1,433 @@
 <!DOCTYPE html>
 <html lang="es-CL">
 <head>
+  <script>
+    document.documentElement.classList.add('js');
+    setTimeout(function () {
+      if (!document.documentElement.dataset.gsapOk) {
+        document.documentElement.classList.remove('js');
+      }
+    }, 2600);
+  </script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Mateo Ávila (MajajiCL) — Desarrollo Web, Agentes de IA y Automatización</title>
-  <meta name="description" content="Portafolio profesional de Mateo Ávila (MajajiCL): sitios web en producción con SEO + GEO/IA, e-commerce, WhatsApp CRM con agentes de IA, fábricas de contenido audiovisual y apps nativas.">
-  <meta property="og:title" content="Mateo Ávila — Portafolio de Desarrollo Web, IA y Automatización">
-  <meta property="og:description" content="25 proyectos reales en producción y demos interactivas: sitios web, e-commerce, agentes IA en WhatsApp, pipelines de video y apps Android/TV.">
+  <title>Mateo Ávila (MajajiCL) — Sitios web, agentes IA y sistemas en producción</title>
+  <meta name="description" content="Portafolio profesional de Mateo Ávila (MajajiCL): 25 proyectos reales entre sitios web con SEO + GEO/IA, e-commerce, CRM de WhatsApp con agentes IA, fábricas de video y apps nativas.">
+  <meta property="og:title" content="Mateo Ávila — Sitios web, agentes IA y sistemas en producción">
+  <meta property="og:description" content="25 proyectos reales desplegados en dominios propios, VPS y GitHub Pages: webs SEO/GEO, tiendas online, WhatsApp CRM con IA y apps nativas.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://majajicl.github.io/Portafolio/">
-  <meta name="theme-color" content="#070b14">
+  <meta property="og:image" content="https://majajicl.github.io/Portafolio/assets/thumbs/agentesautonomos.webp">
+  <meta name="theme-color" content="#050608">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
-  <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
-  <!-- Navbar -->
-  <header class="navbar" id="navbar">
-    <div class="container nav-inner">
+  <!-- Scroll Progress Hairline -->
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Interactive Particle Field (AAC) -->
+  <canvas id="particle-canvas" aria-hidden="true"></canvas>
+
+  <!-- Floating Pill Navbar -->
+  <header class="site-header" id="site-header">
+    <div class="nav-pill">
       <a href="#inicio" class="brand">
-        <span class="brand-mark">M</span>
-        <span>Mateo <em>Ávila</em></span>
+        <span class="brand-avatar">M</span>
+        <span>Mateo Ávila</span>
+        <small>/ MajajiCL</small>
       </a>
 
-      <ul class="nav-links">
-        <li><a href="#inicio">Inicio</a></li>
-        <li><a href="#proyectos">Proyectos</a></li>
-        <li><a href="#servicios">Servicios</a></li>
-        <li><a href="#sobre-mi">Sobre mí</a></li>
-        <li><a href="#contacto">Contacto</a></li>
-      </ul>
+      <nav aria-label="Principal">
+        <ul class="nav-links">
+          <li><a href="#destacados">Destacados</a></li>
+          <li><a href="#archivo">Archivo (25)</a></li>
+          <li><a href="#capacidades">Qué hago</a></li>
+          <li><a href="#sobre-mi">Sobre mí</a></li>
+          <li><a href="#contacto">Cotizar</a></li>
+        </ul>
+      </nav>
 
       <div class="nav-actions">
-        <a href="https://github.com/MajajiCL" target="_blank" rel="noopener noreferrer" class="icon-btn" aria-label="GitHub MajajiCL">
-          <i class="bx bxl-github"></i>
+        <a href="https://github.com/MajajiCL" target="_blank" rel="noopener noreferrer" class="icon-pill" aria-label="GitHub MajajiCL">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55v-1.94c-3.2.7-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.05 11.05 0 0 1 5.79 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.09 0 4.41-2.7 5.39-5.27 5.67.41.36.78 1.07.78 2.15v3.19c0 .31.21.66.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
         </a>
-        <a href="#contacto" class="btn btn-primary btn-sm">Hablemos</a>
-        <button type="button" class="menu-toggle" id="menu-toggle" aria-label="Abrir menú" aria-expanded="false">
-          <i class="bx bx-menu"></i>
+        <a href="#contacto" class="btn btn-cream btn-sm">Cotizar proyecto</a>
+        <button type="button" class="menu-btn" id="menu-open" aria-label="Abrir menú" aria-expanded="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
         </button>
       </div>
     </div>
   </header>
 
-  <main>
-    <!-- Hero -->
-    <section class="hero" id="inicio">
-      <div class="container hero-grid">
-        <div>
-          <div class="eyebrow">
-            <span class="pulse-dot"></span>
-            <span>Chile &amp; LATAM · Web, IA &amp; Automatización</span>
+  <!-- Mobile Drawer -->
+  <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
+    <button type="button" class="mobile-drawer-close" id="menu-close" aria-label="Cerrar menú">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <a href="#destacados" data-close-drawer>Destacados</a>
+    <a href="#archivo" data-close-drawer>Archivo (25)</a>
+    <a href="#capacidades" data-close-drawer>Qué hago</a>
+    <a href="#sobre-mi" data-close-drawer>Sobre mí</a>
+    <a href="#contacto" data-close-drawer class="btn btn-primary">Cotizar por WhatsApp</a>
+  </div>
+
+  <div class="page-content">
+    <main>
+      <!-- ================================================================
+           HERO — 3D INFINITE PERSPECTIVE CORRIDOR (Tío CV geometry × 16:10)
+           Alternando sitios claros y oscuros para ritmo visual real.
+           ================================================================ -->
+      <section class="hero" id="inicio">
+        <div class="corr-escenario" id="hero-corridor" aria-hidden="true">
+          <div class="corr-mundo">
+            <!-- Riel Derecho (16 sitios reales, loading=eager) -->
+            <div class="corr-tarjeta" style="animation:corr-d 34s linear infinite;animation-delay:0.00s"><img src="assets/corridor/agentesautonomos.webp" srcset="assets/corridor/agentesautonomos.webp 480w, assets/thumbs/agentesautonomos.webp 1200w" sizes="(max-width:767px) 220px, 420px" alt="" loading="eager" decoding="async" draggable="false" width="480" height="300"></div>
+            <div class="corr-tarjeta" style="animation:corr-d 34s linear infinite;animation-delay:-2.13s"><img src="assets/corridor/mtsolutions.webp" srcset="assets/corridor/mtsolutions.webp 480w, assets/thumbs/mtsolutions.webp 1200w" sizes="(max-width:767px) 220px, 420px" alt="" loading="eager" decoding="async" draggable="false" width="480" height="300"></div>
+            <div class="corr-tarjeta" style="animation:corr-d 34s linear infinite;animation-delay:-4.25s"><img src="assets/corridor/raisur.webp" srcset="assets/corridor/raisur.webp 480w, assets/thumbs/raisur.webp 1200w" sizes="(max-width:767px) 220px, 420px" alt="" loading="eager" decoding="async" draggable="false" width="480" height="300"></div>
+            <div class="corr-tarjeta" style="animation:corr-d 34s linear infinite;animation-delay:-6.38s"><img src="assets/corridor/nutriendo.webp" srcset="assets/corridor/nutriendo.webp 480w, assets/thumbs/nutriendo.webp 1200w" sizes="(max-width:767px) 220px, 420px" alt="" loading="eager" decoding="async" draggable="false" width="480" height="300"></div>
+            <div class="corr-tarjeta" style="animation:corr-d 34s linear infinite;animation-delay:-8.50s"><img src="assets/corridor/oneservidores.webp" srcset="assets/corridor/oneservidores.webp 480w, assets/thumbs/oneservidores.webp 1200w" sizes="(max-width:767px) 220px, 420px" alt="" loading="eager" decoding="async" draggable="false" width="480" height="300"></div>
+            <div class="corr-tarjeta" style="animation:corr-d 34s linear infinite;animation-delay:-10.63s"><img src="assets/corridor/santa-maria.webp" srcset="assets/corridor/santa-maria.webp 480w, assets/thumbs/santa-maria.webp 1200w" sizes="(max-width:767px) 220px, 420px" alt="" loading="eager" decoding="async" draggable="false" width="480" height="300"></div>
+            <div class="corr-tarjeta" style="animation:corr-d 34s linear infinite;animation-delay:-12.75s"><img src="assets/corridor/tiocv.webp" srcset="assets/corridor/tiocv.webp 480w, assets/thumbs/tiocv.webp 1200w" sizes="(max-width:767px) 220px, 420px" alt="" loading="eager" decoding="async" draggable="false" width="480" height="300"></div>
+            <div class="corr-tarjeta" style="animation:corr-d 34s linear infinite;animation-delay:-14.88s"><img src="assets/corridor/haztetuexamen.webp" srcset="assets/corridor/haztetuexamen.webp 480w, assets/thumbs/haztetuexamen.webp 1200w" sizes="(max-width:767px) 220px, 420px" alt="" loading="eager" decoding="async" draggable="false" width="480" height="300"></div>
+            <div class="corr-tarjeta" style="animation:corr-d 34s linear infinite;animation-delay:-17.00s"><img src="assets/corridor/teocafe.webp" srcset="assets/corridor/teocafe.webp 480w, assets/thumbs/teocafe.webp 1200w" sizes="(max-width:767px) 220px, 420px" alt="" loading="eager" decoding="async" draggable="false" width="480" height="300"></div>
+            <div class="corr-tarjeta" style="animation:corr-d 34s linear infinite;animation-delay:-19.13s"><img src="assets/corridor/observatorio.webp" srcset="assets/corridor/observatorio.webp 480w, assets/thumbs/observatorio.webp 1200w" sizes="(max-width:767px) 220px, 420px" alt="" loading="eager" decoding="async" draggable="false" width="480" height="300"></div>
+            <div class="corr-tarjeta" style="animation:corr-d 34s linear infinite;animation-delay:-21.25s"><img src="assets/corridor/fundacion-colmena.webp" srcset="assets/corridor/fundacion-colmena.webp 480w, assets/thumbs/fundacion-colmena.webp 1200w" sizes="(max-width:767px) 220px, 420px" alt="" loading="eager" decoding="async" draggable="false" width="480" height="300"></div>
+            <div class="corr-tarjeta" style="animation:corr-d 34s linear infinite;animation-delay:-23.38s"><img src="assets/corridor/elpatron.webp" srcset="assets/corridor/elpatron.webp 480w, assets/thumbs/elpatron.webp 1200w" sizes="(max-width:767px) 220px, 420px" alt="" loading="eager" decoding="async" draggable="false" width="480" height="300"></div>
+            <div class="corr-tarjeta" style="animation:corr-d 34s linear infinite;animation-delay:-25.50s"><img src="assets/corridor/laguarida.webp" srcset="assets/corridor/laguarida.webp 480w, assets/thumbs/laguarida.webp 1200w" sizes="(max-width:767px) 220px, 420px" alt="" loading="eager" decoding="async" draggable="false" width="480" height="300"></div>
+            <div class="corr-tarjeta" style="animation:corr-d 34s linear infinite;animation-delay:-27.63s"><img src="assets/corridor/wowpos-carta.webp" srcset="assets/corridor/wowpos-carta.webp 480w, assets/thumbs/wowpos-carta.webp 1200w" sizes="(max-width:767px) 220px, 420px" alt="" loading="eager" decoding="async" draggable="false" width="480" height="300"></div>
+            <div class="corr-tarjeta" style="animation:corr-d 34s linear infinite;animation-delay:-29.75s"><img src="assets/corridor/wowpos.webp" srcset="assets/corridor/wowpos.webp 480w, assets/thumbs/wowpos.webp 1200w" sizes="(max-width:767px) 220px, 420px" alt="" loading="eager" decoding="async" draggable="false" width="480" height="300"></div>
+            <div class="corr-tarjeta" style="animation:corr-d 34s linear infinite;animation-delay:-31.88s"><img src="assets/corridor/the-quest.webp" srcset="assets/corridor/the-quest.webp 480w, assets/thumbs/the-quest.webp 1200w" sizes="(max-width:767px) 220px, 420px" alt="" loading="eager" decoding="async" draggable="false" width="480" height="300"></div>
+
+            <!-- Riel Izquierdo (reflejo exacto del flujo) -->
+            <div class="corr-tarjeta" style="animation:corr-i 34s linear infinite;animation-delay:0.00s"><img src="assets/corridor/nutriendo.webp" srcset="assets/corridor/nutriendo.webp 480w, assets/thumbs/nutriendo.webp 1200w" sizes="(max-width:767px) 220px, 420px" alt="" loading="eager" decoding="async" draggable="false" width="480" height="300"></div>
+            <div class="corr-tarjeta" style="animation:corr-i 34s linear infinite;animation-delay:-2.13s"><img src="assets/corridor/oneservidores.webp" srcset="assets/corridor/oneservidores.webp 480w, assets/thumbs/oneservidores.webp 1200w" sizes="(max-width:767px) 220px, 420px" alt="" loading="eager" decoding="async" draggable="false" width="480" height="300"></div>
+            <div class="corr-tarjeta" style="animation:corr-i 34s linear infinite;animation-delay:-4.25s"><img src="assets/corridor/santa-maria.webp" srcset="assets/corridor/santa-maria.webp 480w, assets/thumbs/santa-maria.webp 1200w" sizes="(max-width:767px) 220px, 420px" alt="" loading="eager" decoding="async" draggable="false" width="480" height="300"></div>
+            <div class="corr-tarjeta" style="animation:corr-i 34s linear infinite;animation-delay:-6.38s"><img src="assets/corridor/tiocv.webp" srcset="assets/corridor/tiocv.webp 480w, assets/thumbs/tiocv.webp 1200w" sizes="(max-width:767px) 220px, 420px" alt="" loading="eager" decoding="async" draggable="false" width="480" height="300"></div>
+            <div class="corr-tarjeta" style="animation:corr-i 34s linear infinite;animation-delay:-8.50s"><img src="assets/corridor/haztetuexamen.webp" srcset="assets/corridor/haztetuexamen.webp 480w, assets/thumbs/haztetuexamen.webp 1200w" sizes="(max-width:767px) 220px, 420px" alt="" loading="eager" decoding="async" draggable="false" width="480" height="300"></div>
+            <div class="corr-tarjeta" style="animation:corr-i 34s linear infinite;animation-delay:-10.63s"><img src="assets/corridor/teocafe.webp" srcset="assets/corridor/teocafe.webp 480w, assets/thumbs/teocafe.webp 1200w" sizes="(max-width:767px) 220px, 420px" alt="" loading="eager" decoding="async" draggable="false" width="480" height="300"></div>
+            <div class="corr-tarjeta" style="animation:corr-i 34s linear infinite;animation-delay:-12.75s"><img src="assets/corridor/observatorio.webp" srcset="assets/corridor/observatorio.webp 480w, assets/thumbs/observatorio.webp 1200w" sizes="(max-width:767px) 220px, 420px" alt="" loading="eager" decoding="async" draggable="false" width="480" height="300"></div>
+            <div class="corr-tarjeta" style="animation:corr-i 34s linear infinite;animation-delay:-14.88s"><img src="assets/corridor/fundacion-colmena.webp" srcset="assets/corridor/fundacion-colmena.webp 480w, assets/thumbs/fundacion-colmena.webp 1200w" sizes="(max-width:767px) 220px, 420px" alt="" loading="eager" decoding="async" draggable="false" width="480" height="300"></div>
+            <div class="corr-tarjeta" style="animation:corr-i 34s linear infinite;animation-delay:-17.00s"><img src="assets/corridor/elpatron.webp" srcset="assets/corridor/elpatron.webp 480w, assets/thumbs/elpatron.webp 1200w" sizes="(max-width:767px) 220px, 420px" alt="" loading="eager" decoding="async" draggable="false" width="480" height="300"></div>
+            <div class="corr-tarjeta" style="animation:corr-i 34s linear infinite;animation-delay:-19.13s"><img src="assets/corridor/laguarida.webp" srcset="assets/corridor/laguarida.webp 480w, assets/thumbs/laguarida.webp 1200w" sizes="(max-width:767px) 220px, 420px" alt="" loading="eager" decoding="async" draggable="false" width="480" height="300"></div>
+            <div class="corr-tarjeta" style="animation:corr-i 34s linear infinite;animation-delay:-21.25s"><img src="assets/corridor/wowpos-carta.webp" srcset="assets/corridor/wowpos-carta.webp 480w, assets/thumbs/wowpos-carta.webp 1200w" sizes="(max-width:767px) 220px, 420px" alt="" loading="eager" decoding="async" draggable="false" width="480" height="300"></div>
+            <div class="corr-tarjeta" style="animation:corr-i 34s linear infinite;animation-delay:-23.38s"><img src="assets/corridor/wowpos.webp" srcset="assets/corridor/wowpos.webp 480w, assets/thumbs/wowpos.webp 1200w" sizes="(max-width:767px) 220px, 420px" alt="" loading="eager" decoding="async" draggable="false" width="480" height="300"></div>
+            <div class="corr-tarjeta" style="animation:corr-i 34s linear infinite;animation-delay:-25.50s"><img src="assets/corridor/the-quest.webp" srcset="assets/corridor/the-quest.webp 480w, assets/thumbs/the-quest.webp 1200w" sizes="(max-width:767px) 220px, 420px" alt="" loading="eager" decoding="async" draggable="false" width="480" height="300"></div>
+            <div class="corr-tarjeta" style="animation:corr-i 34s linear infinite;animation-delay:-27.63s"><img src="assets/corridor/agentesautonomos.webp" srcset="assets/corridor/agentesautonomos.webp 480w, assets/thumbs/agentesautonomos.webp 1200w" sizes="(max-width:767px) 220px, 420px" alt="" loading="eager" decoding="async" draggable="false" width="480" height="300"></div>
+            <div class="corr-tarjeta" style="animation:corr-i 34s linear infinite;animation-delay:-29.75s"><img src="assets/corridor/mtsolutions.webp" srcset="assets/corridor/mtsolutions.webp 480w, assets/thumbs/mtsolutions.webp 1200w" sizes="(max-width:767px) 220px, 420px" alt="" loading="eager" decoding="async" draggable="false" width="480" height="300"></div>
+            <div class="corr-tarjeta" style="animation:corr-i 34s linear infinite;animation-delay:-31.88s"><img src="assets/corridor/raisur.webp" srcset="assets/corridor/raisur.webp 480w, assets/thumbs/raisur.webp 1200w" sizes="(max-width:767px) 220px, 420px" alt="" loading="eager" decoding="async" draggable="false" width="480" height="300"></div>
+          </div>
+          <div class="corr-horizon-glow"></div>
+        </div>
+
+        <div class="hero-veil" aria-hidden="true"></div>
+
+        <div class="hero-inner" id="hero-inner">
+          <div class="hero-kicker liquid-glass">
+            <span class="live-dot"></span>
+            <span>Mateo Ávila · Chile · Web, IA &amp; Automatización</span>
           </div>
 
-          <h1>
-            Construyo <span class="text-gradient">sitios web, sistemas de IA y apps</span> listos para operar.
+          <h1 class="hero-title">
+            Sitios web, agentes IA y apps <em>que operan de verdad.</em>
           </h1>
 
-          <p class="hero-lead">
-            Soy <strong>Mateo Ávila (MajajiCL)</strong>, emprendedor tecnológico chileno. Diseño, dirijo y despliego sitios web optimizados para SEO/GEO, tiendas online, CRM de WhatsApp con agentes autónomos, fábricas de video y aplicaciones nativas usando flujos modernos de ingeniería asistida por IA.
+          <p class="hero-sub">
+            Diseño, dirijo y publico <strong>sitios web de alto rendimiento (SEO + GEO/IA)</strong>, e-commerce, CRM de WhatsApp con agentes autónomos, fábricas de video y aplicaciones nativas usando flujos modernos con <strong>Claude Code</strong> y <strong>Google Antigravity</strong>.
           </p>
 
-          <div class="hero-cta">
-            <a href="#proyectos" class="btn btn-primary">
-              <i class="bx bx-grid-alt"></i> Explorar proyectos
+          <div class="hero-actions">
+            <a href="#destacados" class="btn btn-primary">
+              Ver trabajos en vivo
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
             </a>
-            <a href="https://wa.me/56990581549?text=Hola%20Mateo,%20vi%20tu%20portafolio%20y%20quiero%20conversar%20sobre%20un%20proyecto." target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
-              <i class="bx bxl-whatsapp"></i> Escribir por WhatsApp
+            <a href="#contacto" class="btn btn-glass">
+              Cotizar por WhatsApp
             </a>
           </div>
 
-          <div class="hero-stats">
+          <div class="hero-metrics">
+            <span><strong id="m-total">25</strong> proyectos reales verificables</span>
+            <span><strong id="m-live">11</strong> webs y sistemas en producción</span>
+            <span><strong>0</strong> plantillas genéricas ni métricas inventadas</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Infinite Kinetic Domain Marquee -->
+      <div class="marquee-band" aria-label="Dominios en producción">
+        <div class="marquee-track">
+          <a href="https://agentesautonomoschile.cl" target="_blank" rel="noopener noreferrer" class="marquee-item"><span class="marquee-dot"></span>agentesautonomoschile.cl</a>
+          <a href="https://nutriendoconelalma.cl" target="_blank" rel="noopener noreferrer" class="marquee-item"><span class="marquee-dot"></span>nutriendoconelalma.cl</a>
+          <a href="https://raisuringenieria.cl" target="_blank" rel="noopener noreferrer" class="marquee-item"><span class="marquee-dot"></span>raisuringenieria.cl</a>
+          <a href="https://tiocurriculumchile.cl" target="_blank" rel="noopener noreferrer" class="marquee-item"><span class="marquee-dot"></span>tiocurriculumchile.cl</a>
+          <a href="https://teocafe.cl" target="_blank" rel="noopener noreferrer" class="marquee-item"><span class="marquee-dot"></span>teocafe.cl</a>
+          <a href="https://fundacionairedecolmenachile.org" target="_blank" rel="noopener noreferrer" class="marquee-item"><span class="marquee-dot"></span>fundacionairedecolmenachile.org</a>
+          <a href="https://laguaridadelnoob.cl" target="_blank" rel="noopener noreferrer" class="marquee-item"><span class="marquee-dot"></span>laguaridadelnoob.cl</a>
+          <a href="https://wowpos.cl" target="_blank" rel="noopener noreferrer" class="marquee-item"><span class="marquee-dot"></span>wowpos.cl</a>
+          <a href="https://santamariasuper.com.ar/tienda/" target="_blank" rel="noopener noreferrer" class="marquee-item"><span class="marquee-dot"></span>santamariasuper.com.ar</a>
+          <a href="https://majajicl.github.io/oneservidores-web/" target="_blank" rel="noopener noreferrer" class="marquee-item"><span class="marquee-dot"></span>oneservidores.cl</a>
+          <!-- Duplicate loop -->
+          <a href="https://agentesautonomoschile.cl" target="_blank" rel="noopener noreferrer" class="marquee-item" aria-hidden="true"><span class="marquee-dot"></span>agentesautonomoschile.cl</a>
+          <a href="https://nutriendoconelalma.cl" target="_blank" rel="noopener noreferrer" class="marquee-item" aria-hidden="true"><span class="marquee-dot"></span>nutriendoconelalma.cl</a>
+          <a href="https://raisuringenieria.cl" target="_blank" rel="noopener noreferrer" class="marquee-item" aria-hidden="true"><span class="marquee-dot"></span>raisuringenieria.cl</a>
+          <a href="https://tiocurriculumchile.cl" target="_blank" rel="noopener noreferrer" class="marquee-item" aria-hidden="true"><span class="marquee-dot"></span>tiocurriculumchile.cl</a>
+          <a href="https://teocafe.cl" target="_blank" rel="noopener noreferrer" class="marquee-item" aria-hidden="true"><span class="marquee-dot"></span>teocafe.cl</a>
+          <a href="https://fundacionairedecolmenachile.org" target="_blank" rel="noopener noreferrer" class="marquee-item" aria-hidden="true"><span class="marquee-dot"></span>fundacionairedecolmenachile.org</a>
+          <a href="https://laguaridadelnoob.cl" target="_blank" rel="noopener noreferrer" class="marquee-item" aria-hidden="true"><span class="marquee-dot"></span>laguaridadelnoob.cl</a>
+          <a href="https://wowpos.cl" target="_blank" rel="noopener noreferrer" class="marquee-item" aria-hidden="true"><span class="marquee-dot"></span>wowpos.cl</a>
+          <a href="https://santamariasuper.com.ar/tienda/" target="_blank" rel="noopener noreferrer" class="marquee-item" aria-hidden="true"><span class="marquee-dot"></span>santamariasuper.com.ar</a>
+          <a href="https://majajicl.github.io/oneservidores-web/" target="_blank" rel="noopener noreferrer" class="marquee-item" aria-hidden="true"><span class="marquee-dot"></span>oneservidores.cl</a>
+        </div>
+      </div>
+
+      <!-- ================================================================
+           FLAGSHIP SPOTLIGHT — Top 6 en marcos de navegador + Parallax
+           ================================================================ -->
+      <section class="section" id="destacados">
+        <div class="container">
+          <div class="section-head" data-reveal>
             <div>
-              <div class="stat-value" id="stat-total">25</div>
-              <div class="stat-label">Proyectos documentados</div>
+              <div class="kicker">Selección principal</div>
+              <h2 class="section-title">Seis obras <em>en producción real.</em></h2>
+              <p class="section-desc">
+                Capturas reales en 1440×900 de sitios desplegados con arquitectura limpia, rendimiento medido y SEO + GEO/IA 2026.
+              </p>
             </div>
+            <a href="#archivo" class="btn btn-glass">Ver los 25 proyectos ↓</a>
+          </div>
+
+          <div class="spotlight-grid" id="spotlight-grid"></div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           ARCHIVO COMPLETO (25 proyectos filtrables + buscador + lightbox)
+           ================================================================ -->
+      <section class="section" id="archivo">
+        <div class="container">
+          <div class="section-head" data-reveal>
             <div>
-              <div class="stat-value" id="stat-live">11</div>
-              <div class="stat-label">Sistemas y webs en producción</div>
+              <div class="kicker">Archivo completo · 2024–2026</div>
+              <h2 class="section-title">Todo lo que he construido <em>y publicado.</em></h2>
+              <p class="section-desc">
+                Webs corporativas, tiendas online, sistemas de IA en VPS, apps nativas Android/TV y experimentos 3D. Filtra por área o haz clic en cualquier pantalla para verla en detalle.
+              </p>
             </div>
+          </div>
+
+          <div class="archive-toolbar liquid-glass" data-reveal>
+            <div class="filter-pills" id="filter-pills" role="tablist" aria-label="Filtrar proyectos"></div>
+            <div class="search-wrap">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+              <input type="search" id="project-search" placeholder="Buscar proyecto, rubro o stack…" aria-label="Buscar proyectos">
+            </div>
+          </div>
+
+          <div class="archive-grid" id="archive-grid"></div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           CAPACIDADES — Selector interactivo estilo OneServidores
+           ================================================================ -->
+      <section class="section" id="capacidades">
+        <div class="container">
+          <div class="section-head" data-reveal>
             <div>
-              <div class="stat-value" id="stat-areas">4</div>
-              <div class="stat-label">Verticales: Web, E-Commerce, IA y Apps</div>
+              <div class="kicker">Qué hago</div>
+              <h2 class="section-title">Cuatro frentes, <em>una misma ejecución.</em></h2>
+              <p class="section-desc">
+                Desde el posicionamiento orgánico y la interfaz hasta el servidor, los agentes de IA y la automatización diaria.
+              </p>
+            </div>
+          </div>
+
+          <div class="cap-shell" data-reveal>
+            <div class="cap-tabs" id="cap-tabs" role="tablist"></div>
+            <div class="cap-panel" id="cap-panel"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           SOBRE MÍ — Retrato arquitectónico + flujo real de trabajo
+           ================================================================ -->
+      <section class="section" id="sobre-mi">
+        <div class="container">
+          <div class="about-grid">
+            <div class="portrait-frame" data-reveal>
+              <img src="home.png" alt="Mateo Ávila" width="460" height="560" loading="lazy">
+              <div class="portrait-caption">
+                <div>
+                  <strong style="font-family:var(--font-display);font-size:1rem;display:block;">Mateo Ávila</strong>
+                  <span style="font-size:0.8rem;color:var(--ink-secondary);">Chile · Builder &amp; Director Técnico IA</span>
+                </div>
+                <a href="https://github.com/MajajiCL" target="_blank" rel="noopener noreferrer" class="icon-pill" aria-label="GitHub">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55v-1.94c-3.2.7-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.05 11.05 0 0 1 5.79 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.09 0 4.41-2.7 5.39-5.27 5.67.41.36.78 1.07.78 2.15v3.19c0 .31.21.66.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+                </a>
+              </div>
+            </div>
+
+            <div class="about-copy" data-reveal>
+              <div class="kicker">Sobre mí</div>
+              <h2 class="section-title" style="margin-bottom:20px;">Menos humo, <em>más cosas publicadas.</em></h2>
+              <p>
+                Soy <strong>Mateo Ávila</strong>. Trabajo desde Chile construyendo sitios web, tiendas online, sistemas de automatización con IA y aplicaciones para empresas reales, pymes, clínicas, ingenierías y proyectos propios como <strong>Agentes Autónomos Chile</strong>, <strong>Fundación Aire de Colmena Chile</strong> y <strong>La Guarida del Noob</strong>.
+              </p>
+              <p>
+                Orquesto un flujo de ingeniería asistida por IA con <strong>Claude Code</strong> y <strong>Google Antigravity</strong>: cada sitio se diseña desde material real, se mide en contraste y rendimiento, se verifica visualmente en escritorio y móvil y se publica con SEO técnico completo.
+              </p>
+              <div class="stack-wall">
+                <span>Next.js 15</span>
+                <span>React 19</span>
+                <span>Vite MPA</span>
+                <span>Tailwind CSS</span>
+                <span>GSAP + Lenis</span>
+                <span>TypeScript</span>
+                <span>Node.js</span>
+                <span>Python</span>
+                <span>Prisma / SQL</span>
+                <span>Meta WABA &amp; Graph API</span>
+                <span>Remotion / HyperFrames</span>
+                <span>Kotlin / Android TV</span>
+                <span>Three.js</span>
+                <span>VPS / Nginx / PM2</span>
+              </div>
             </div>
           </div>
         </div>
+      </section>
 
-        <aside class="portrait-card">
-          <div class="portrait-img-wrap">
-            <img src="home.png" alt="Retrato de Mateo Ávila" width="480" height="580">
-          </div>
-          <div class="portrait-footer">
+      <!-- ================================================================
+           CONTACTO — Cotizador directo a WhatsApp (Playbook §6)
+           ================================================================ -->
+      <section class="section" id="contacto">
+        <div class="container">
+          <div class="section-head" data-reveal>
             <div>
-              <div class="portrait-name">Mateo Ávila</div>
-              <div class="portrait-role">@MajajiCL · Builder &amp; Director Técnico IA</div>
+              <div class="kicker">Conversemos</div>
+              <h2 class="section-title">Cuéntame qué necesitas <em>construir.</em></h2>
+              <p class="section-desc">
+                Sin formularios que se pierden ni correos sin respuesta: eliges qué buscas y se abre directo en WhatsApp con el mensaje armado.
+              </p>
             </div>
-            <div class="social-row">
-              <a href="https://github.com/MajajiCL" target="_blank" rel="noopener noreferrer" class="icon-btn" aria-label="GitHub">
-                <i class="bx bxl-github"></i>
+          </div>
+
+          <div class="contact-shell" data-reveal>
+            <form class="quote-box" id="quote-form">
+              <div class="kicker" style="margin-bottom:6px;">Cotizador rápido · 30 segundos</div>
+              <strong style="font-family:var(--font-display);font-size:1.25rem;">¿Qué tipo de proyecto tienes en mente?</strong>
+
+              <div class="quote-types" id="quote-types">
+                <button type="button" class="quote-type active" data-type="Sitio web + SEO/GEO">Sitio web + SEO/GEO</button>
+                <button type="button" class="quote-type" data-type="E-Commerce / Tienda online">E-Commerce</button>
+                <button type="button" class="quote-type" data-type="Agente IA / WhatsApp CRM">Agente IA WhatsApp</button>
+                <button type="button" class="quote-type" data-type="App / Automatización a medida">App / Automatización</button>
+              </div>
+
+              <div class="field-grid">
+                <div class="field">
+                  <label for="q-name">Tu nombre</label>
+                  <input type="text" id="q-name" placeholder="Ej. Rodrigo" required>
+                </div>
+                <div class="field">
+                  <label for="q-biz">Empresa o proyecto</label>
+                  <input type="text" id="q-biz" placeholder="Opcional">
+                </div>
+              </div>
+
+              <div class="field" style="margin-bottom:20px;">
+                <label for="q-detail">¿Qué quieres lograr?</label>
+                <textarea id="q-detail" placeholder="Cuéntame brevemente tu rubro, qué tienes hoy y qué te gustaría sacar adelante…"></textarea>
+              </div>
+
+              <button type="submit" class="btn btn-primary" style="width:100%;">
+                Abrir WhatsApp con mi consulta →
+              </button>
+            </form>
+
+            <div class="direct-links">
+              <a href="https://wa.me/56990581549?text=Hola%20Mateo%2C%20vi%20tu%20portafolio%20y%20quiero%20conversar%20sobre%20un%20proyecto." target="_blank" rel="noopener noreferrer" class="direct-card">
+                <div>
+                  <small>WhatsApp directo</small>
+                  <strong>+56 9 9058 1549</strong>
+                </div>
+                <span>↗</span>
               </a>
-              <a href="mailto:mandresan@gmail.com" class="icon-btn" aria-label="Email">
-                <i class="bx bx-envelope"></i>
+              <a href="mailto:mandresan@gmail.com" class="direct-card">
+                <div>
+                  <small>Correo electrónico</small>
+                  <strong>mandresan@gmail.com</strong>
+                </div>
+                <span>↗</span>
               </a>
-              <a href="https://wa.me/56990581549" target="_blank" rel="noopener noreferrer" class="icon-btn" aria-label="WhatsApp">
-                <i class="bx bxl-whatsapp"></i>
+              <a href="https://github.com/MajajiCL" target="_blank" rel="noopener noreferrer" class="direct-card">
+                <div>
+                  <small>Repositorios públicos</small>
+                  <strong>github.com/MajajiCL</strong>
+                </div>
+                <span>↗</span>
+              </a>
+              <a href="https://agentesautonomoschile.cl" target="_blank" rel="noopener noreferrer" class="direct-card">
+                <div>
+                  <small>Agencia &amp; Automatización</small>
+                  <strong>agentesautonomoschile.cl</strong>
+                </div>
+                <span>↗</span>
               </a>
             </div>
           </div>
-        </aside>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer-inner">
+        <p>© 2026 Mateo Ávila (MajajiCL) · Hecho en Chile.</p>
+        <p>Todos los proyectos y enlaces mostrados son reales y verificables.</p>
       </div>
-    </section>
+    </footer>
+  </div>
 
-    <!-- Projects -->
-    <section class="section" id="proyectos">
-      <div class="container">
-        <div class="section-header">
-          <div>
-            <div class="section-kicker">Portafolio verificado</div>
-            <h2 class="section-title">Webs, plataformas, agentes IA y apps</h2>
-            <p class="section-desc">
-              Cada miniatura corresponde a un proyecto real desplegado en dominio propio, GitHub Pages o VPS. Haz clic en cualquier tarjeta para ver su arquitectura, stack y enlaces.
-            </p>
-          </div>
-        </div>
-
-        <div class="projects-toolbar">
-          <div class="filter-pills" id="filter-pills" role="tablist" aria-label="Filtrar proyectos por categoría"></div>
-          <div class="search-box">
-            <i class="bx bx-search"></i>
-            <input type="search" id="project-search" placeholder="Buscar por nombre, rubro o tecnología…" aria-label="Buscar proyectos">
-          </div>
-        </div>
-
-        <div class="projects-grid" id="projects-grid"></div>
-      </div>
-    </section>
-
-    <!-- Services -->
-    <section class="section" id="servicios">
-      <div class="container">
-        <div class="section-header">
-          <div>
-            <div class="section-kicker">Qué hago</div>
-            <h2 class="section-title">Soluciones completas de punta a punta</h2>
-            <p class="section-desc">
-              Desde el diseño y posicionamiento orgánico hasta la automatización comercial y el despliegue en servidor.
-            </p>
-          </div>
-        </div>
-
-        <div class="services-grid">
-          <div class="service-card">
-            <div class="service-icon"><i class="bx bx-globe"></i></div>
-            <h3>Sitios Web &amp; SEO/GEO</h3>
-            <p>
-              Sitios rápidos en Next.js, Vite y HTML/Tailwind optimizados para Google y motores de IA (Schema JSON-LD, llms.txt, sitemaps e IndexNow).
-            </p>
-          </div>
-          <div class="service-card">
-            <div class="service-icon"><i class="bx bx-store-alt"></i></div>
-            <h3>E-Commerce &amp; Catálogos</h3>
-            <p>
-              Tiendas online a medida, gestión de catálogos, cartas digitales HD, flujos de pedidos y arquitectura preparada para escalar.
-            </p>
-          </div>
-          <div class="service-card">
-            <div class="service-icon"><i class="bx bx-bot"></i></div>
-            <h3>Agentes IA &amp; WhatsApp CRM</h3>
-            <p>
-              Automatización de ventas y soporte sobre Meta WhatsApp Business API (WABA), calificación de leads y paneles multi-tenant en producción.
-            </p>
-          </div>
-          <div class="service-card">
-            <div class="service-icon"><i class="bx bx-movie-play"></i></div>
-            <h3>Video Automatizado &amp; Apps</h3>
-            <p>
-              Fábricas de reels y contenido multimarca (Remotion, HyperFrames, FFmpeg) junto a apps nativas para Android, Android TV y herramientas web.
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- About -->
-    <section class="section" id="sobre-mi">
-      <div class="container">
-        <div class="about-box">
-          <div>
-            <div class="section-kicker">Sobre mí</div>
-            <h2 class="section-title" style="margin-bottom: 16px;">Ingeniería práctica enfocada en publicar</h2>
-            <p>
-              Trabajo desde Chile construyendo productos digitales reales para pymes, clínicas, empresas de ingeniería, comercios y comunidades. Combino diseño visual limpio con automatización real: sitios que posicionan, agentes que atienden clientes por WhatsApp y pipelines que producen contenido sin fricción.
-            </p>
-            <p>
-              Mi flujo de trabajo integra herramientas modernas de desarrollo asistido por IA (<strong>Claude Code</strong> y <strong>Google Antigravity</strong>) para iterar rápido sin sacrificar verificación visual, transparencia ni control sobre la infraestructura.
-            </p>
-          </div>
-          <div>
-            <div class="section-kicker" style="margin-bottom: 14px;">Stack y herramientas</div>
-            <div class="tech-cloud">
-              <span class="tech-badge">Next.js 15</span>
-              <span class="tech-badge">React 19</span>
-              <span class="tech-badge">Vite MPA</span>
-              <span class="tech-badge">Tailwind CSS</span>
-              <span class="tech-badge">TypeScript</span>
-              <span class="tech-badge">Node.js</span>
-              <span class="tech-badge">Python</span>
-              <span class="tech-badge">Prisma / SQL</span>
-              <span class="tech-badge">Meta WABA &amp; Graph API</span>
-              <span class="tech-badge">Remotion / HyperFrames</span>
-              <span class="tech-badge">Android / Kotlin</span>
-              <span class="tech-badge">Three.js</span>
-              <span class="tech-badge">Nginx / PM2 / VPS</span>
-              <span class="tech-badge">SEO + GEO/IA</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Contact -->
-    <section class="section" id="contacto">
-      <div class="container">
-        <div class="section-header">
-          <div>
-            <div class="section-kicker">Contacto directo</div>
-            <h2 class="section-title">¿Tienes un proyecto en mente?</h2>
-            <p class="section-desc">
-              Escríbeme directo por el canal que te acomode más. Respondo sin intermediarios.
-            </p>
-          </div>
-        </div>
-
-        <div class="contact-grid">
-          <a href="https://wa.me/56990581549?text=Hola%20Mateo,%20vi%20tu%20portafolio%20y%20me%20gustar%C3%ADa%20cotizar%20un%20proyecto." target="_blank" rel="noopener noreferrer" class="contact-card">
-            <i class="bx bxl-whatsapp"></i>
-            <strong>WhatsApp</strong>
-            <span>+56 9 9058 1549</span>
-          </a>
-
-          <a href="mailto:mandresan@gmail.com" class="contact-card">
-            <i class="bx bx-envelope"></i>
-            <strong>Correo electrónico</strong>
-            <span>mandresan@gmail.com</span>
-          </a>
-
-          <a href="https://github.com/MajajiCL" target="_blank" rel="noopener noreferrer" class="contact-card">
-            <i class="bx bxl-github"></i>
-            <strong>GitHub</strong>
-            <span>github.com/MajajiCL</span>
-          </a>
-
-          <a href="https://agentesautonomoschile.cl" target="_blank" rel="noopener noreferrer" class="contact-card">
-            <i class="bx bx-buildings"></i>
-            <strong>Agentes Autónomos Chile</strong>
-            <span>agentesautonomoschile.cl</span>
-          </a>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="footer">
-    <div class="container footer-inner">
-      <p>© 2026 Mateo Ávila (MajajiCL) · Hecho en Chile.</p>
-      <p>Publicado en GitHub Pages · Todos los proyectos mostrados son reales y verificables.</p>
-    </div>
-  </footer>
-
-  <!-- Project Detail Modal -->
+  <!-- Cinematic Lightbox Modal -->
   <div class="modal-backdrop" id="project-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modal-title">
     <div class="modal-panel">
-      <button type="button" class="modal-close" id="modal-close" aria-label="Cerrar ventana">
-        <i class="bx bx-x"></i>
-      </button>
-      <img src="" alt="" class="modal-thumb" id="modal-img">
-      <div class="modal-content">
-        <div style="margin-bottom: 12px;">
-          <span class="status-badge" id="modal-badge" style="position: static;"></span>
+      <div class="modal-top">
+        <div style="display:flex;align-items:center;gap:12px;min-width:0;">
+          <div class="browser-dots"><i></i><i></i><i></i></div>
+          <span class="browser-url" id="modal-domain" style="max-width:340px;"></span>
         </div>
-        <div class="card-subtitle" id="modal-subtitle"></div>
-        <h3 class="section-title" id="modal-title" style="font-size: 1.8rem; margin-bottom: 12px;"></h3>
-        <p style="color: var(--fg-secondary);" id="modal-summary"></p>
+        <div class="modal-nav">
+          <button type="button" class="icon-pill" id="modal-prev" aria-label="Proyecto anterior">←</button>
+          <button type="button" class="icon-pill" id="modal-next" aria-label="Proyecto siguiente">→</button>
+          <button type="button" class="icon-pill" id="modal-close" aria-label="Cerrar">✕</button>
+        </div>
+      </div>
+      <img src="assets/thumbs/agentesautonomos.webp" alt="" class="modal-img" id="modal-img">
+      <div class="modal-body">
+        <div class="card-meta-row" style="margin-bottom:10px;">
+          <span class="card-eyebrow" id="modal-subtitle"></span>
+          <span class="status-pill" id="modal-badge"></span>
+        </div>
+        <h3 class="section-title" id="modal-title" style="font-size:clamp(1.5rem,3vw,2.2rem);margin-bottom:12px;"></h3>
+        <p style="color:var(--ink-secondary);" id="modal-summary"></p>
         <ul class="modal-highlights" id="modal-highlights"></ul>
-        <div class="stack-list" id="modal-stack"></div>
+        <div class="stack-row" id="modal-stack"></div>
         <div class="modal-actions" id="modal-actions"></div>
       </div>
     </div>
   </div>
 
-  <script src="projects-data.js"></script>
-  <script src="app.js"></script>
+  <!-- Lenis Smooth Scroll + GSAP + ScrollTrigger (with failsafe fallback) -->
+  <script src="https://unpkg.com/lenis@1.1.20/dist/lenis.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js" defer></script>
+  <script src="projects-data.js" defer></script>
+  <script src="app.js" defer></script>
 </body>
 </html>
