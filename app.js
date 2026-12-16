@@ -588,5 +588,45 @@
     });
   }
 
+  /* ---------- Hero Rotating Specialty + Interactive Discipline Chips ---------- */
+  (function initHeroDynamics() {
+    const rotator = document.getElementById("hero-rotator");
+    const phrases = [
+      "sitios web y SEO orgánico.",
+      "contenido, reels y redes.",
+      "comunidades online activas.",
+      "apps, tiendas y agentes IA."
+    ];
+    if (rotator && !reduced) {
+      let idx = 0;
+      setInterval(() => {
+        idx = (idx + 1) % phrases.length;
+        rotator.classList.add("is-swapping");
+        setTimeout(() => {
+          rotator.textContent = phrases[idx];
+          rotator.classList.remove("is-swapping");
+        }, 320);
+      }, 3000);
+    }
+
+    document.querySelectorAll(".disc-chip").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        const cat = chip.getAttribute("data-jump-cat") || "all";
+        const q = chip.getAttribute("data-jump-query") || "";
+        state.category = cat;
+        state.query = q;
+        const search = document.getElementById("search-input");
+        if (search) search.value = q;
+        renderFilters();
+        renderArchive();
+        const archive = document.getElementById("archivo");
+        if (archive) {
+          if (lenis) lenis.scrollTo(archive, { offset: -84 });
+          else archive.scrollIntoView({ behavior: "smooth" });
+        }
+      });
+    });
+  })();
+
   initMotion();
 })();

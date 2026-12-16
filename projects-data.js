@@ -155,7 +155,7 @@ window.PORTFOLIO_PROJECTS = [
       "Desplegado en VPS con SSL, OG optimizado, sitemap de imágenes y llms.txt.",
       "Preparado para postulaciones institucionales y trazabilidad pública."
     ],
-    stack: ["HTML/CSS/JS", "SEO + GEO", "VPS Nginx", "Institucional"]
+    stack: ["HTML/CSS/JS", "SEO + GEO", "Comunidad", "Institucional"]
   },
   {
     id: "laguarida",
@@ -569,7 +569,7 @@ window.PORTFOLIO_PROJECTS = [
       "Planificación mensual, métricas por pieza a 7 días y campañas locales de primera visita y recambio de bloques.",
       "Producción de reels y contenido vertical enfocado en captar nuevos escaladores en Talca."
     ],
-    stack: ["Community Manager", "Marketing Local", "Reels", "Analítica DMs"]
+    stack: ["Community Manager", "Comunidad", "Marketing Local", "Reels", "Analítica DMs"]
   },
   {
     id: "lafinca-seo",
@@ -657,7 +657,7 @@ window.PORTFOLIO_PROJECTS = [
       "Identidad diferenciada en paleta oficial Navy + Rojo y lenguaje técnico de boulder chileno.",
       "Estrategia colaborativa pensada para amplificarse junto a muros sede como Gravity Talca."
     ],
-    stack: ["Estrategia Digital", "Carruseles & Reels", "Diseño Editorial", "Deporte"]
+    stack: ["Estrategia Digital", "Comunidad", "Carruseles & Reels", "Diseño Editorial"]
   },
   {
     id: "colmena-robotica",
