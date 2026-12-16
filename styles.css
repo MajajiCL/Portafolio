@@ -726,29 +726,45 @@ textarea {
 
 .portrait-card {
   position: relative;
-  border-radius: var(--radius-xl);
-  overflow: hidden;
-  border: 1px solid rgba(250, 247, 242, 0.12);
-  background: #090b0f;
-  box-shadow: 0 32px 80px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(249, 115, 22, 0.08);
+  border: none;
+  background: transparent;
+  box-shadow: none;
+  overflow: visible;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.portrait-card::before {
+  content: "";
+  position: absolute;
+  inset: -8% -6% 4% -6%;
+  background: radial-gradient(circle at 50% 45%, rgba(249, 115, 22, 0.18) 0%, rgba(249, 115, 22, 0.05) 36%, transparent 68%);
+  pointer-events: none;
+  z-index: 0;
 }
 
 .portrait-card img {
+  position: relative;
+  z-index: 1;
   width: 100%;
-  aspect-ratio: 3 / 4;
-  object-fit: cover;
-  object-position: center 18%;
+  max-width: 440px;
+  height: auto;
   display: block;
+  filter: drop-shadow(0 24px 48px rgba(0, 0, 0, 0.75));
 }
 
 .portrait-overlay {
-  position: absolute;
-  inset: auto 0 0 0;
-  padding: 56px 22px 20px;
-  background: linear-gradient(to top, rgba(5, 6, 8, 0.94) 15%, rgba(5, 6, 8, 0.5) 60%, transparent 100%);
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 420px;
+  margin-top: -26px;
+  padding: 14px 4px 0;
+  background: transparent;
   display: flex;
   justify-content: space-between;
-  align-items: flex-end;
+  align-items: center;
   gap: 12px;
 }
 
