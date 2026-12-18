@@ -10,7 +10,7 @@
 
 ## Especialidades
 1. **Sitios Web & Posicionamiento SEO / GEO**: Vite MPA, Next.js 15, GSAP + Lenis, Schema JSON-LD, Search Console, Shopify SEO.
-2. **Creación de Contenido, Reels & Community Management**: Estrategia mensual, reels 9:16, curaduría 3D y análisis de leads (Gravity Talca, Visualissa Chile, Andes Score Rise).
+2. **Creación de Contenido, Reels & Community Management**: Estrategia mensual, reels 9:16 en Remotion, curaduría 3D y análisis de leads (Gravity Talca, Maderas VH Riffo, Visualissa Chile, Andes Score Rise).
 3. **Comunidades Online**: Portales, Discord, torneos y retención orgánica (La Guarida del Noob, Gravity Talca, Fundación Aire de Colmena Chile).
 4. **E-Commerce & Landings**: Teo o Café, La Finca (SEO Shopify), WowTicket, WowPOS, Supermercado Santa María, OneServidores.
 5. **Agentes IA & Automatización**: WhatsApp CRM Multi-Tenant sobre Meta Cloud API, ValerIA CM & Fábrica de Reels.

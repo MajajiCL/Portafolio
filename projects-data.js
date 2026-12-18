@@ -1,6 +1,6 @@
 /**
- * Catálogo verificado de 25 proyectos reales — Mateo Ávila (MajajiCL)
- * Fuentes: sitios en producción, repos GitHub y sistemas VPS (2024–2026).
+ * Catálogo verificado de 33 proyectos y marcas reales — Mateo Ávila (MajajiCL)
+ * Fuentes: sitios en producción, clientes activos, repos GitHub y sistemas VPS (2024–2026).
  */
 window.PORTFOLIO_PROJECTS = [
   {
@@ -572,6 +572,28 @@ window.PORTFOLIO_PROJECTS = [
     stack: ["Community Manager", "Comunidad", "Marketing Local", "Reels", "Analítica DMs"]
   },
   {
+    id: "vhriffo",
+    title: "Maderas VH Riffo",
+    subtitle: "Identidad Visual, Reels en Remotion & Batería RRSS · Loncoche",
+    domain: "@maderasvhriffo · Loncoche",
+    category: "marketing",
+    status: "Cliente nuevo",
+    statusType: "live",
+    featured: false,
+    thumb: "assets/thumbs/vhriffo.webp",
+    corridor: "assets/corridor-v2/15-vhriffo.webp",
+    liveUrl: "https://instagram.com/maderasvhriffo",
+    repoUrl: null,
+    summary:
+      "Batería completa de redes sociales e identidad visual para aserradero de madera dimensionada en Loncoche: 3 reels 9:16 sin locución en Remotion, 3 carruseles, 7 posts, 9 historias, kit de perfil y portal web de entrega al cliente.",
+    highlights: [
+      "Sistema visual fiel al oficio real del aserradero: letrero amarillo/negro/rojo + estética de huincha de medir y cantos de madera.",
+      "3 reels en Remotion (estabilización FFmpeg + mezcla musical sin voz), 3 carruseles educativos, 7 posts, 9 historias y calendario de 14 días.",
+      "Cuenta @maderasvhriffo conectada por API Meta Graph + portal web de revisión con 116 archivos comprobados automáticamente."
+    ],
+    stack: ["Remotion", "FFmpeg", "Identidad Visual", "Reels & Carruseles", "Meta API"]
+  },
+  {
     id: "lafinca-seo",
     title: "La Finca (Shopify SEO & GSC)",
     subtitle: "Auditoría SEO técnica, Schema y Search Console",
@@ -732,7 +754,7 @@ window.PORTFOLIO_CAPABILITIES = [
       "Publicación y monitoreo multimarca vía Meta Graph API."
     ],
     stack: ["Community Manager", "Estrategia", "Remotion", "HyperFrames", "Meta Graph API", "Branding"],
-    examples: ["gravity-talca", "visualissa", "andesrise", "valeria-cm"]
+    examples: ["gravity-talca", "vhriffo", "visualissa", "andesrise", "valeria-cm"]
   },
   {
     id: "ecommerce",
